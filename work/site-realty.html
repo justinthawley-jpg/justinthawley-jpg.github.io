@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidewater Homes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: quiet coastal luxury; an agent who knows every dock on the bay.
+   IDEA: a gallery of homes at golden hour that filters and prices itself while you browse.
+   PICTURE: a modern glass waterfront house at dusk, reflected in the bay; each listing draws its own scene.
+   COLOUR: sand #f4efe6, deep tide #0f2a2d, sea glass #0e7c7b, brass #b98d4f. TYPE: Bodoni Moda + DM Sans.
+   LAYOUT: nav, full-bleed hero scene with search console, filter bar + listing grid, detail drawer, payment estimator with donut, agent, footer. */
+:root{color-scheme:light;--bg:#f4efe6;--ink:#0f2a2d;--mut:#5b6b6c;--acc:#0e7c7b;--acc2:#b98d4f;--card:#fffdf9e6;--line:#0f2a2d17;--grad:linear-gradient(135deg,#139795,#0e7c7b 55%,#0a5c5c);--fd:"Bodoni Moda";--fb:"DM Sans";--fw:500;--aur:.12;--shadow:0 30px 70px #0f2a2d14}
+.hero{padding:0;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .wrap{width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(40px,5.4vw,76px);max-width:11ch;text-shadow:0 10px 40px #0006}
+.hero .lead{color:#e7efef}
+.search{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:0;margin-top:28px;border-radius:24px;background:#ffffffe6;color:var(--ink);backdrop-filter:blur(16px);box-shadow:0 30px 60px #0005;overflow:hidden}
+.search>div{padding:14px 18px;border-right:1px solid var(--line)}
+.search select{border:0;padding:4px 0;min-height:32px;background:none;font-weight:600}
+.search .btn{margin:10px;align-self:center}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:28px 0 20px}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;transition:transform .25s;text-align:left;padding:0}
+.card:hover{transform:translateY(-4px)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}.card:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:999px;background:#ffffffe6;font-size:12px;font-weight:700}
+.sv{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe6;cursor:pointer;display:grid;place-items:center}
+.sv[aria-pressed=true] path{fill:#e0533d;stroke:#e0533d}
+.card .bd{padding:18px}.card h3{font-size:28px}.card .ad{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.facts{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}.facts span{white-space:nowrap}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
+.donut{position:relative;max-width:320px;margin:0 auto}.donut svg{width:100%;display:block}
+.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.donut b{font:500 clamp(32px,4vw,46px) "Bodoni Moda"}
+.leg{display:grid;gap:10px;margin-top:22px}.leg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center}.leg i{width:12px;height:12px;border-radius:4px}
+.drawer{position:fixed;inset:0;z-index:70;display:none;background:#0f2a2d66;backdrop-filter:blur(6px)}
+.drawer.on{display:block}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow-y:auto;box-shadow:-30px 0 80px #0003}
+.drawer .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe6;cursor:pointer;font-size:18px;z-index:2}
+.agent{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
+.ava{width:96px;height:96px;border-radius:30px;background:var(--grad);display:grid;place-items:center;color:#fff;font:500 34px "Bodoni Moda"}
+@media(max-width:900px){.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .btn{grid-column:1/-1}.est,.agent{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>Tidewater Homes</a>
+ <div class="links"><a href="#homes">Homes</a><a href="#afford">Affordability</a><a href="#agent">Agent</a></div>
+ <a class="btn p sm" href="#agent" id="saved">Saved · 0</a></nav>
+
+<header class="hero" id="top">
+ <div class="bg" id="herobg"></div>
+ <div class="wrap">
+  <div class="kick" style="color:#f4dcb3">Tampa Bay waterfront &amp; coastal homes</div>
+  <h1>Live where the bay meets your back door.</h1>
+  <p class="lead">Hand-picked coastal homes, honest numbers and a local agent who has walked every listing.</p>
+  <div class="search">
+   <div><label for="sType">Type</label><select id="sType"><option>All</option><option>House</option><option>Condo</option><option>Townhome</option></select></div>
+   <div><label for="sBeds">Bedrooms</label><select id="sBeds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+   <div><label for="sMax">Max price</label><select id="sMax"><option value="9e9">Any</option><option value="600000">$600k</option><option value="900000">$900k</option><option value="1500000">$1.5M</option></select></div>
+   <div><label for="sWater">Waterfront</label><select id="sWater"><option value="0">Either</option><option value="1">Waterfront only</option></select></div>
+   <a class="btn p" href="#homes" id="go">Search homes</a>
+  </div>
+ </div></header>
+
+<section class="band" id="homes"><div class="wrap">
+ <div class="kick">Listings</div><h2 class="h2">Homes worth the drive.</h2>
+ <div class="bar2"><span class="mut" id="count" aria-live="polite"></span>
+  <div style="display:flex;gap:10px;align-items:center"><label for="sort" style="margin:0">Sort</label><select id="sort" style="width:auto"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="sq">Largest</option></select></div></div>
+ <div class="lst" id="lst"></div>
+</div></section>
+
+<section class="band" id="afford" style="background:#ebe4d7"><div class="wrap">
+ <div class="kick">Payment estimator</div><h2 class="h2">See the real monthly number.</h2>
+ <div class="est">
+  <div class="glass pad" style="display:grid;gap:18px">
+   <div><div class="rowv"><label for="pp">Home price</label><b id="ppv"></b></div><input type="range" id="pp" min="200000" max="3000000" step="5000" value="725000"></div>
+   <div><div class="rowv"><label for="dp">Down payment</label><b id="dpv"></b></div><input type="range" id="dp" min="3" max="50" step="1" value="20"></div>
+   <div class="grid g2"><div><label for="rt">Interest rate (%)</label><input id="rt" inputmode="decimal" value="6.5"></div><div><span class="lbl">Loan term</span><div class="seg" id="term"><button data-v="30" aria-pressed="true">30 yr</button><button data-v="15" aria-pressed="false">15 yr</button></div></div></div>
+   <div class="grid g2"><div><label for="ins">Home insurance ($/yr)</label><input id="ins" inputmode="numeric" value="4800"></div><div><label for="hoa">HOA ($/mo)</label><input id="hoa" inputmode="numeric" value="0"></div></div>
+   <p class="fine">Example rate only. Property tax estimated at 1.8% of price; mortgage insurance added under 20% down.</p>
+  </div>
+  <div><div class="donut"><svg viewBox="0 0 200 200" id="dn"></svg><div class="c"><div><span class="mut sm">Per month</span><br><b id="tot"></b></div></div></div><div class="leg" id="leg"></div></div>
+ </div></div></section>
+
+<section class="band" id="agent"><div class="wrap glass pad agent">
+ <div class="ava">CA</div>
+ <div><h2 style="font-size:clamp(28px,3vw,38px)">Camille Archer</h2><p class="mut" style="margin-top:6px">Waterfront specialist across Tampa, St. Pete and Apollo Beach. Boater, dock-inspection nerd, and honest about flood zones.</p><p class="sm" style="margin-top:8px" id="savedList">Save homes with the heart to send Camille your shortlist.</p></div>
+ <button class="btn p" id="tour">Request a private tour</button>
+</div></section>
+
+<div class="drawer" id="dr" role="dialog" aria-modal="true" aria-labelledby="drt"><div class="pn" id="pn"></div></div>
+<footer class="foot"><span>© Tidewater Homes · Brokered by a licensed Florida brokerage (sample)</span><span>Equal Housing Opportunity</span></footer>
+<div class="sample">Concept sample by Fugger Studio · fictional agent, listings and addresses</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc,usd}=K;
+$('#herobg').innerHTML='<img src="img/realty-hero.jpg" alt="Modern glass waterfront home with a private dock at sunset"><div style="position:absolute;inset:0;background:linear-gradient(90deg,#0f2a2de6 0%,#0f2a2d99 38%,#0f2a2d00 62%),linear-gradient(0deg,#0f2a2df0,#0f2a2d00 45%)"></div>';
+const IMG=['realty-hero','home-canal','home-condo','home-apollo','home-bungalow','home-townhome','home-cottage','home-estate'];
+const ph=(id)=>`<img src="img/${IMG[id]}.jpg" alt="" loading="lazy">`;
+const L=[
+ ['Bayshore glass house','4120 W Bayshore Ct, Tampa','House',1895000,5,4.5,4380,1,'Just listed'],
+ ['Snell Isle canal home','88 Snell Isle Blvd, St. Petersburg','House',1240000,4,3,2960,1,'Dock + lift'],
+ ['Harbour Island condo','201 Harbour Pl #1404, Tampa','Condo',689000,2,2,1420,1,'Bay views'],
+ ['Apollo Beach modern','615 Flamingo Dr, Apollo Beach','House',849000,4,3,2640,1,'Price improved'],
+ ['Seminole Heights bungalow','5904 N Central Ave, Tampa','House',575000,3,2,1710,0,'Open Sunday'],
+ ['Channel District townhome','1120 E Twiggs St #6, Tampa','Townhome',629000,3,2.5,1880,0,'Rooftop deck'],
+ ['Gulfport cottage','2817 Beach Blvd S, Gulfport','House',519000,2,2,1240,0,'Walk to beach'],
+ ['Davis Islands estate','77 Aegean Ave, Tampa','House',2750000,6,5.5,5620,1,'Private pool']].map((x,i)=>({id:i,n:x[0],a:x[1],t:x[2],p:x[3],b:x[4],ba:x[5],sq:x[6],w:x[7],tag:x[8]}));
+const saved=new Set();
+const heart=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3 1.8-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="#0f2a2d" stroke-width="2"/></svg>`;
+const f=()=>({t:$('#sType').value,b:+$('#sBeds').value,m:+$('#sMax').value,w:+$('#sWater').value,s:$('#sort').value});
+const draw=()=>{const q=f();let r=L.filter(x=>(q.t==='All'||x.t===q.t)&&x.b>=q.b&&x.p<=q.m&&(!q.w||x.w));
+ r.sort((a,b)=>q.s==='lo'?a.p-b.p:q.s==='hi'?b.p-a.p:q.s==='sq'?b.sq-a.sq:a.id-b.id);
+ $('#count').textContent=`${r.length} home${r.length===1?'':'s'} match`;
+ $('#lst').innerHTML=r.length?r.map(x=>`<article class="card" data-id="${x.id}" tabindex="0" role="button" aria-label="Open ${esc(x.n)}"><div class="ph">${ph(x.id)}<span class="tag">${esc(x.tag)}</span><button class="sv" data-s="${x.id}" aria-pressed="${saved.has(x.id)}" aria-label="Save ${esc(x.n)}">${heart}</button></div><div class="bd"><h3 class="num">${usd(x.p)}</h3><div class="ad">${esc(x.n)} · ${esc(x.a)}</div><div class="facts"><span>${x.b} bd</span><span>${x.ba} ba</span><span>${x.sq.toLocaleString()} sq ft</span>${x.w?'<span style="color:var(--acc)">Waterfront</span>':''}</div></div></article>`).join(''):`<div class="empty glass" style="grid-column:1/-1">No homes match those filters. <button class="btn sm" id="reset" style="margin-left:8px">Clear filters</button></div>`};
+['#sType','#sBeds','#sMax','#sWater','#sort'].forEach(s=>$(s).addEventListener('change',draw));
+const savedUI=()=>{$('#saved').textContent='Saved · '+saved.size;$('#savedList').textContent=saved.size?'Your shortlist: '+[...saved].map(i=>L[i].n).join(', '):'Save homes with the heart to send Camille your shortlist.'};
+let last;
+const open=id=>{const x=L[id];last=document.activeElement;$('#pn').innerHTML=`<button class="x" id="cl" aria-label="Close">✕</button><div class="ph">${ph(x.id)}</div><div class="pad" style="display:grid;gap:14px"><span class="chip">${esc(x.tag)}</span><h2 id="drt" style="font-size:40px" class="num">${usd(x.p)}</h2><p class="mut">${esc(x.n)} · ${esc(x.a)}</p><div class="facts"><span>${x.b} bedrooms</span><span>${x.ba} baths</span><span>${x.sq.toLocaleString()} sq ft</span><span>${usd(Math.round(x.p/x.sq))}/sq ft</span></div><p>${x.w?'Direct water frontage with sunset views, a private dock and room for a lift. ':'Tucked on a quiet street minutes from restaurants and the water. '}Open-plan living, impact windows and a kitchen made for hosting.</p><div class="grid g2"><button class="btn p" id="calcIt">Estimate my payment</button><button class="btn" id="sv2">${saved.has(id)?'Saved ✓':'Save home'}</button></div></div>`;
+ $('#dr').classList.add('on');$('#cl').focus();$('#cl').onclick=close;$('#calcIt').onclick=()=>{$('#pp').value=x.p;est();close();location.hash='afford'};$('#sv2').onclick=()=>{saved.has(id)?saved.delete(id):saved.add(id);savedUI();draw();$('#sv2').textContent=saved.has(id)?'Saved ✓':'Save home'}};
+const close=()=>{$('#dr').classList.remove('on');last&&last.focus()};
+$('#dr').addEventListener('click',e=>{if(e.target.id==='dr')close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#lst').addEventListener('click',e=>{if(e.target.id==='reset'){['#sType','#sBeds','#sMax','#sWater'].forEach(s=>$(s).selectedIndex=0);draw();return}
+ const s=e.target.closest('.sv');if(s){e.stopPropagation();const id=+s.dataset.s;saved.has(id)?saved.delete(id):saved.add(id);savedUI();draw();K.toast(saved.has(id)?'Saved to your shortlist':'Removed from shortlist');return}
+ const c=e.target.closest('.card');if(c)open(+c.dataset.id)});
+$('#lst').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();open(+c.dataset.id)}});
+$('#tour').onclick=()=>K.toast(saved.size?`Tour request for ${saved.size} home${saved.size>1?'s':''} sent to Camille (demo).`:'Save a home or two first, then request your tour.');
+draw();savedUI();
+// estimator
+let term=30;
+const est=()=>{const P=+$('#pp').value,dp=+$('#dp').value,rate=(parseFloat($('#rt').value)||0)/1200,n=term*12,loan=P*(1-dp/100);
+ const pi=rate?loan*rate/(1-(1+rate)**-n):loan/n,tax=P*.018/12,ins=(+$('#ins').value||0)/12,hoa=+$('#hoa').value||0,pmi=dp<20?loan*.006/12:0;
+ const parts=[['Principal & interest',pi,'#0e7c7b'],['Property tax',tax,'#b98d4f'],['Insurance',ins,'#5fb3b1'],['Mortgage insurance',pmi,'#e0533d'],['HOA',hoa,'#8f9c9c']].filter(p=>p[1]>0),T=parts.reduce((s,p)=>s+p[1],0);
+ $('#ppv').textContent=usd(P);$('#dpv').textContent=dp+'% · '+usd(P*dp/100);$('#tot').textContent=usd(T);
+ let a=0;const C=2*Math.PI*80;$('#dn').innerHTML=`<circle cx="100" cy="100" r="80" fill="none" stroke="#0f2a2d10" stroke-width="22"/>`+parts.map(([,v,c])=>{const l=v/T*C,s=`<circle cx="100" cy="100" r="80" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${Math.max(0,l-2)} ${C}" stroke-dashoffset="${-a}" transform="rotate(-90 100 100)"/>`;a+=l;return s}).join('');
+ $('#leg').innerHTML=parts.map(([n,v,c])=>`<div><i style="background:${c}"></i><span>${n}</span><b class="num">${usd(v)}</b></div>`).join('')+`<div><i></i><span class="mut">Loan amount</span><b class="num mut">${usd(loan)}</b></div>`};
+K.seg($('#term'),v=>{term=+v;est()});['#pp','#dp','#rt','#ins','#hoa'].forEach(s=>$(s).addEventListener('input',est));est();
+}</script></body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crumb &amp; Copper</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: warm, unhurried, quietly luxurious; a neighbourhood bakery with a flagship-store finish.
+   IDEA: a glowing bake-house window at dawn: you watch the oven schedule and order before it sells out.
+   PICTURE: a copper tray with a croissant and a scored loaf, steam rising, lit like a product shot.
+   COLOUR: dark cocoa #170d08, copper #d9894a, cream #f6e7d4, butter #f3c77a. TYPE: Fraunces + Manrope.
+   LAYOUT: glass nav with live cart, hero with tray, oven schedule, menu tabs with add-to-order, sticky order panel, visit, footer. */
+:root{color-scheme:dark;--bg:#170d08;--ink:#f6e7d4;--mut:#bfa58c;--acc:#e09a5c;--acc2:#7a3a1a;--card:#24150dcc;--line:#f6e7d41a;--field:#1e110a;--grad:linear-gradient(135deg,#f3c77a,#d9894a 55%,#a8552a);--onacc:#2a1206;--fd:Fraunces;--fb:Manrope;--fw:600;--aur:.25}
+.brand .mk{border-radius:50%}
+.hero h1{font-weight:400}.hero h1 i{color:var(--acc)}
+.tray{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 50px 100px #000c,0 0 0 1px #e09a5c33}.tray img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+.badge{position:absolute;left:18px;bottom:18px;padding:14px 18px;border-radius:18px;background:#170d08cc;backdrop-filter:blur(12px);border:1px solid #e09a5c55}.badge b{display:block;font:600 18px Fraunces;color:var(--acc)}.badge span{font-size:14px;color:var(--mut)}
+.steam{animation:st 4s ease-in-out infinite;opacity:.0}@keyframes st{30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.oven{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.ov{padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.ov b{display:block;font:600 22px Fraunces;margin:6px 0}.ov.now{border-color:var(--acc);background:linear-gradient(180deg,#e09a5c22,var(--card))}
+.ov .bar{margin-top:10px}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;margin-top:32px;align-items:start}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}
+.item{border-radius:22px;border:1px solid var(--line);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.item .pic{height:170px;overflow:hidden;background:#1e110a}
+.item .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.item:hover .pic img{transform:scale(1.06)}
+.item .bd{padding:16px;display:grid;gap:6px;flex:1}
+.item h3{font-size:20px}.item p{color:var(--mut);font-size:14px}
+.item .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.left{font-size:12px;font-weight:700;color:var(--acc)}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:var(--onacc);font-size:22px;cursor:pointer}
+.cart{position:sticky;top:90px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q{display:inline-flex;align-items:center;gap:6px}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.times{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.times button{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:14px}
+.times button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tot{display:flex;justify-content:space-between;font:600 24px Fraunces;margin:14px 0}
+.done{text-align:center;padding:20px 0}.done b{font:600 40px Fraunces;color:var(--acc);display:block}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.hrs div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs .today{color:var(--acc);font-weight:700}
+.map{min-height:320px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}.map img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:980px){.shop,.visit{grid-template-columns:minmax(0,1fr)}.cart{position:static}.oven{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>Crumb &amp; Copper</a>
+ <div class="links"><a href="#oven">From the oven</a><a href="#menu">Menu</a><a href="#visit">Visit</a></div>
+ <a class="btn p sm" href="#menu" id="navcart">Order ahead · 0</a></nav>
+
+<header class="hero" id="top"><div class="aurora"></div>
+ <div class="wrap split">
+  <div><div class="kick">Wood-fired bakery · Ybor City</div>
+   <h1>Baked at four. <i>Gone by noon.</i></h1>
+   <p class="lead">Naturally leavened bread, laminated pastry and cakes made from scratch every morning. Order ahead, skip the line, and pick it up still warm.</p>
+   <div class="ctas"><a class="btn p" href="#menu">Order for pickup</a><a class="btn" href="#oven">See today's bake</a></div>
+   <div class="stats"><div><b>48 hr</b><span>sourdough ferment</span></div><div><b>6:30 am</b><span>doors open</span></div><div><b>10 min</b><span>pickup slots</span></div></div></div>
+  <div class="tray"><img src="img/bakery-hero.jpg" alt="Scored sourdough and butter croissants on a copper tray"><div class="badge"><b>Fresh batch</b><span>Croissants out at 6:15 am</span></div></div>
+ </div></header>
+
+<section class="band" id="oven"><div class="wrap">
+ <div class="kick">Live bake schedule</div><h2 class="h2">What's coming out of the oven today.</h2>
+ <div class="oven" id="ovens"></div></div></section>
+
+<section class="band" id="menu" style="padding-top:0"><div class="wrap">
+ <div class="kick">Order ahead</div><h2 class="h2">Reserve it before it sells out.</h2>
+ <div class="shop">
+  <div><div class="seg" id="tabs" role="tablist"></div><div class="menu" id="grid"></div></div>
+  <aside class="glass pad cart" id="cart" aria-live="polite"></aside>
+ </div></div></section>
+
+<section class="band" id="visit"><div class="wrap visit">
+ <div class="glass pad"><div class="kick">Visit</div><h2 style="font-size:32px">1712 E 7th Ave, Ybor City</h2><p class="mut" style="margin:10px 0 18px">Pickup shelf is just inside the door, on the left. Free 15-minute parking out front.</p><div class="hrs" id="hrs"></div></div>
+ <div class="map"><img src="img/bakery-interior.jpg" alt="Inside the bakery: pastry case, copper espresso machine and wood-fired oven" loading="lazy"></div>
+</div></section>
+
+<footer class="foot"><span>© Crumb &amp; Copper Bakehouse</span><span>Bread · Pastry · Cakes · Coffee</span></footer>
+<div class="sample">Concept sample by Fugger Studio · fictional business, address and menu</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc,usd}=K;
+const ICON={bread:'<ellipse cx="55" cy="55" rx="48" ry="28" fill="#c9773d"/><path d="M20 50q35-20 70 0M28 62q27-14 54 0" stroke="#f3d19c" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ pastry:'<path d="M10 62q15-50 45-50t45 50q-20 12-45 12t-45-12Z" fill="#e09a5c"/><path d="M28 44q27-18 54 0M20 56q35-22 70 0" stroke="#7a3a1a" stroke-width="3" fill="none" opacity=".6"/>',
+ cake:'<rect x="20" y="40" width="70" height="38" rx="6" fill="#f6e7d4"/><rect x="20" y="40" width="70" height="12" rx="6" fill="#d9894a"/><rect x="52" y="18" width="5" height="22" fill="#f3c77a"/><ellipse cx="54.5" cy="15" rx="4" ry="6" fill="#ffb14a"/>',
+ coffee:'<rect x="28" y="30" width="48" height="50" rx="10" fill="#f6e7d4"/><path d="M76 44h8a10 10 0 0 1 0 20h-8" stroke="#f6e7d4" stroke-width="6" fill="none"/><ellipse cx="52" cy="34" rx="20" ry="5" fill="#6b3a1e"/>'};
+const M=[
+ {id:'sd',c:'Bread',k:'bread',n:'Country sourdough',d:'48-hour ferment, blistered crust',p:9,l:14},
+ {id:'sp',c:'Bread',k:'bread',n:'Seeded rye',d:'Sunflower, flax, caraway',p:10,l:6},
+ {id:'bg',c:'Bread',k:'bread',n:'Baguette',d:'Thin crackling crust, open crumb',p:5,l:22},
+ {id:'cr',c:'Pastry',k:'pastry',n:'Butter croissant',d:'81 layers, cultured butter',p:4.5,l:31},
+ {id:'pc',c:'Pastry',k:'pastry',n:'Pain au chocolat',d:'Two batons of dark chocolate',p:5,l:18},
+ {id:'gu',c:'Pastry',k:'pastry',n:'Guava cheese danish',d:'A Tampa morning classic',p:5.5,l:4},
+ {id:'cc',c:'Cakes',k:'cake',n:'Cuban coffee cake',d:'Espresso crumb, brown sugar',p:6,l:9},
+ {id:'lc',c:'Cakes',k:'cake',n:'Key lime tart',d:'Whole 8-inch, torched meringue',p:34,l:3},
+ {id:'bd',c:'Cakes',k:'cake',n:'Celebration cake',d:'6-inch, vanilla bean & berries',p:48,l:5},
+ {id:'cl',c:'Coffee',k:'coffee',n:'Café con leche',d:'Double shot, steamed milk',p:4.5,l:99},
+ {id:'cb',c:'Coffee',k:'coffee',n:'Cold brew',d:'18-hour steep, 16 oz',p:5,l:99},
+ {id:'ct',c:'Coffee',k:'coffee',n:'Cortadito',d:'Sweet Cuban espresso',p:3.5,l:99}];
+const cats=['All','Bread','Pastry','Cakes','Coffee'];let cat='All';const cart={};let pick=null,ordered=null;
+$('#tabs').innerHTML=cats.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-v="${c}">${c}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.v;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));grid()});
+const grid=()=>{$('#grid').innerHTML=M.filter(x=>cat==='All'||x.c===cat).map(x=>{const left=x.l-(cart[x.id]||0);return`<article class="item"><div class="pic"><img src="img/bakery-${x.k==="bread"?"bread":x.k==="pastry"?"pastry":x.k==="cake"?"cake":"coffee"}.jpg" alt="" loading="lazy" style="object-position:${x.pos||"center"}"></div><div class="bd"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="ft"><span><b class="num">${usd(x.p,x.p%1?2:0)}</b><br><span class="left">${x.l>90?'Made to order':left<=5?`Only ${left} left`:`${left} left today`}</span></span><button class="add" data-id="${x.id}" aria-label="Add ${esc(x.n)}" ${left<=0?'disabled':''}>+</button></div></div></article>`}).join('')};
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;ordered=null;grid();draw();K.toast('Added to your order')});
+const now=new Date(),times=[];{const t=new Date(now);t.setMinutes(Math.ceil((t.getMinutes()+20)/10)*10,0,0);for(let i=0;i<12;i++){times.push(new Date(t));t.setMinutes(t.getMinutes()+10)}}
+const fmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const draw=()=>{const ids=Object.keys(cart).filter(k=>cart[k]>0),n=ids.reduce((s,k)=>s+cart[k],0),sub=ids.reduce((s,k)=>s+cart[k]*M.find(x=>x.id===k).p,0);
+ $('#navcart').textContent='Order ahead · '+n;
+ if(ordered){$('#cart').innerHTML=`<div class="done"><span class="mut">Order confirmed</span><b>#${ordered}</b><p>Ready at <b>${fmt(times[pick])}</b> on the pickup shelf.</p><p class="fine" style="margin-top:10px">In the live site you'd get a text when it's boxed.</p><button class="btn" style="margin-top:16px" id="again">Start a new order</button></div>`;$('#again').onclick=()=>{for(const k in cart)delete cart[k];ordered=null;pick=null;grid();draw()};return}
+ if(!n){$('#cart').innerHTML=`<h3 style="font-size:24px">Your order</h3><div class="empty">Tap + on anything to reserve it.<br>Pastry sells out by about 11 am.</div>`;return}
+ $('#cart').innerHTML=`<h3 style="font-size:24px">Your order</h3>${ids.map(k=>{const x=M.find(m=>m.id===k);return`<div class="ln"><span>${esc(x.n)}</span><span class="q"><button data-k="${k}" data-d="-1" aria-label="One fewer">−</button><b class="num">${cart[k]}</b><button data-k="${k}" data-d="1" aria-label="One more">+</button></span><b class="num">${usd(cart[k]*x.p,2)}</b></div>`}).join('')}
+ <span class="lbl" style="margin-top:16px">Pickup time</span><div class="times">${times.map((t,i)=>`<button data-t="${i}" aria-pressed="${pick===i}">${fmt(t)}</button>`).join('')}</div>
+ <div class="tot"><span>Total</span><span class="num">${usd(sub*1.075,2)}</span></div><p class="fine" style="margin:-8px 0 14px">Includes 7.5% sales tax. Pay at pickup.</p>
+ <button class="btn p" style="width:100%" id="place" ${pick===null?'disabled':''}>${pick===null?'Choose a pickup time':'Place order for '+fmt(times[pick])}</button>`};
+$('#cart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const x=M.find(m=>m.id===b.dataset.k);cart[b.dataset.k]=Math.max(0,Math.min(x.l,cart[b.dataset.k]+ +b.dataset.d));grid();draw()}
+ else if(b.dataset.t){pick=+b.dataset.t;draw()}else if(b.id==='place'){ordered=1000+Math.floor(Math.random()*8999);draw()}});
+grid();draw();
+// oven
+const O=[['5:00 am','Country sourdough',100],['6:15 am','Butter croissants',100],['8:30 am','Guava danish',100],['10:00 am','Baguettes',55],['12:30 pm','Second croissant bake',0]];
+$('#ovens').innerHTML=O.map(([t,n,p])=>`<div class="ov ${p>0&&p<100?'now':''}"><span class="mut sm">${t}</span><b>${esc(n)}</b><span class="sm" style="color:${p===100?'var(--mut)':'var(--acc)'}">${p===100?'Out of the oven':p>0?'In the oven now':'Scheduled'}</span><div class="bar"><i style="width:${p}%"></i></div></div>`).join('');
+// hours
+const H=[['Monday','Closed'],['Tuesday','6:30 am – 2 pm'],['Wednesday','6:30 am – 2 pm'],['Thursday','6:30 am – 2 pm'],['Friday','6:30 am – 3 pm'],['Saturday','7 am – 3 pm'],['Sunday','7 am – 1 pm']],td=(now.getDay()+6)%7;
+$('#hrs').innerHTML=H.map(([d,h],i)=>`<div class="${i===td?'today':''}"><span>${d}${i===td?' · today':''}</span><span>${h}</span></div>`).join('');
+}</script></body></html>

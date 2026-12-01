@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justin Thawley · Web &amp; AI Developer · Fugger Studio</title>
+<meta name="description" content="Justin Thawley, web and AI developer in Florida. Fast, conversion-focused websites, AI assistants and workflow automation for small businesses, with live working samples.">
+<meta property="og:title" content="Justin Thawley · Web &amp; AI Developer · Fugger Studio">
+<meta property="og:description" content="Websites, AI assistants and automation for small businesses. Try the live samples.">
+<meta property="og:image" content="https://justinthawley-jpg.github.io/work/img/hvac-hero.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a flagship digital studio: calm, exact, expensive; the work does the talking.
+   IDEA: a mission-control deck: every client sample is a live screen you can pull up, resize and fly through.
+   PICTURE: a rotating particle planet behind a 3D stack of live sites; a full showcase viewer with device switching.
+   COLOUR: void black #05060a, chrome silver, one signal orange (brand) with a cool ion glow. TYPE: Unbounded display + Manrope.
+   LAYOUT: glass nav, hero with planet + screen stack, showcase deck, clip reel in phone frames, pricing console, timeline, brief builder, footer. */
+:root{color-scheme:dark;--bg:#05060a;--bg2:#0b0d14;--ink:#eef0f6;--mut:#9097a8;--dim:#5d6476;--acc:#ff5b1f;--acc2:#ffb08a;--ion:#7ad7ff;--line:#ffffff14;--glass:#ffffff08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ion);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,9vw,128px) max(5vw,16px);position:relative}
+.kick{color:var(--acc2);font-weight:600;font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+.h2{font-size:clamp(32px,4.6vw,56px)}
+.lead{color:var(--mut);font-size:18px;max-width:56ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--line);background:var(--glass);text-decoration:none;font-weight:700;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{border-color:#ffffff40;background:#ffffff12}
+.btn.p{background:linear-gradient(135deg,#ff7a3d,var(--acc) 55%,#e2430c);border-color:transparent;color:#160500;box-shadow:0 10px 40px #ff5b1f55,inset 0 1px 0 #ffffff60}
+.btn.p:hover{transform:translateY(-2px)}
+/* nav */
+nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:#05060acc;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:700 18px Unbounded;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--acc2) 30%,var(--acc) 60%,#5a1600);box-shadow:0 0 18px var(--acc)}
+.nl{display:flex;gap:26px;flex-wrap:wrap}.nl a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}.nl a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(48px,6vw,88px);background:radial-gradient(900px 600px at 75% 40%,#ff5b1f1f,transparent 60%),radial-gradient(700px 500px at 10% 90%,#7ad7ff12,transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
+#planet{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:min(900px,90vw);height:min(900px,90vw);pointer-events:none;z-index:0}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,84px);font-weight:300;letter-spacing:-.035em}
+.hero h1 b{font-weight:700;background:linear-gradient(100deg,#fff 10%,var(--acc2) 45%,var(--acc) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:19px;margin:24px 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border:1px solid var(--line);border-radius:20px;background:#ffffff05;backdrop-filter:blur(10px)}
+.specs a{padding:18px 20px;text-decoration:none;border-left:1px solid var(--line)}.specs a:first-child{border:0}
+.specs small{display:block;color:var(--mut);font-size:13px}.specs b{display:block;font:500 19px Unbounded;margin:4px 0 2px}.specs span{color:var(--acc2);font-weight:700;font-size:14px;white-space:nowrap}
+.stack{position:relative;height:clamp(340px,40vw,520px);perspective:1600px}
+.st{position:absolute;width:78%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0d0f16;border:1px solid #ffffff22;box-shadow:0 40px 80px #000a,0 0 0 1px #ffffff08 inset;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.st .chrome{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#15171f;border-bottom:1px solid var(--line)}.st .chrome i{width:8px;height:8px;border-radius:50%;background:#ffffff25}
+.st .chrome span{margin-left:8px;font-size:11px;color:var(--dim)}
+.st .vp{position:relative;height:calc(100% - 26px);overflow:hidden}
+.vp iframe{position:absolute;top:0;left:0;width:1280px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.st:nth-child(1){left:0;top:4%;z-index:1}.st:nth-child(2){left:14%;top:22%;z-index:2}.st:nth-child(3){left:26%;top:42%;z-index:3}
+.glow{position:absolute;inset:auto 10% -6% 10%;height:40px;background:var(--acc);filter:blur(60px);opacity:.35}
+/* showcase */
+.tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--glass);margin-top:32px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:0 20px;min-height:42px;border-radius:999px;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#05060a}
+.deck{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:1px solid transparent;background:none;cursor:pointer;transition:background .2s,border-color .2s}
+.it:hover{background:var(--glass)}
+.it[aria-selected=true]{background:linear-gradient(135deg,#ff5b1f18,#ffffff06);border-color:#ff5b1f55}
+.it .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ffffff0a;border:1px solid var(--line);font:500 14px Unbounded;color:var(--mut)}
+.it[aria-selected=true] .n{background:var(--acc);color:#160500;border-color:transparent}
+.it b{display:block;font-size:16px;color:var(--ink)}.it span{display:block;color:var(--mut);font-size:14px}
+.screen{border-radius:22px;border:1px solid #ffffff1f;background:linear-gradient(180deg,#11131b,#0a0b11);padding:10px;box-shadow:0 50px 120px #0009,0 0 80px #ff5b1f12}
+.screen .chrome{display:flex;align-items:center;gap:7px;padding:6px 8px 12px}.screen .chrome i{width:10px;height:10px;border-radius:50%;background:#ffffff22}
+.url{flex:1;margin-left:10px;padding:6px 14px;border-radius:999px;background:#ffffff08;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen .vp{aspect-ratio:16/10;border-radius:12px;background:#fff}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:22px 8px 8px}
+.meta h3{font-size:clamp(22px,2.4vw,30px)}.meta p{color:var(--mut);margin-top:8px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:#c9cedb;background:#ffffff06}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* clips */
+.clips{background:linear-gradient(180deg,var(--bg),#0a0710 40%,var(--bg))}
+.reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:44px}
+.phone{margin:0;padding:7px;border-radius:30px;background:linear-gradient(160deg,#3a3d48,#121318 40%,#2a2c34);box-shadow:0 30px 60px #0008}
+.phone:nth-child(even){transform:translateY(36px)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#000}
+.phone figcaption{padding:12px 6px 6px;font-size:14px;color:#c9cedb;text-align:center}
+.note{color:var(--dim);font-size:13px;margin-top:64px}
+/* pricing */
+.console{margin-top:36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,#0e1018,#080910);overflow:hidden}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ptabs button{border:0;background:none;padding:20px;min-height:64px;text-align:left;cursor:pointer;border-left:1px solid var(--line);color:var(--mut)}
+.ptabs button:first-child{border-left:0}
+.ptabs button b{display:block;font:500 17px Unbounded;color:var(--ink)}
+.ptabs button[aria-selected=true]{background:#ffffff07;box-shadow:inset 0 -2px 0 var(--acc);color:var(--acc2)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tier{padding:32px 28px;border-left:1px solid var(--line);position:relative}.tier:first-child{border-left:0}
+.tier.hot{background:radial-gradient(400px 260px at 50% 0,#ff5b1f22,transparent 70%)}
+.tier .tag{position:absolute;top:18px;right:20px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--acc);color:#160500}
+.tier small{color:var(--mut);font-size:14px;font-weight:600}
+.tier .pr{font:300 clamp(40px,4.4vw,56px) Unbounded;letter-spacing:-.04em;margin:8px 0 4px;white-space:nowrap}
+.tier .tm{color:var(--acc2);font-size:14px;font-weight:600}
+.tier ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.tier li{display:flex;gap:10px;color:#c9cedb;font-size:15px}.tier li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--ion);box-shadow:0 0 10px var(--ion)}
+/* process */
+.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;position:relative}
+.line::before{content:"";position:absolute;left:0;right:0;top:23px;height:1px;background:linear-gradient(90deg,var(--acc),var(--ion),transparent)}
+.step{padding-right:24px;position:relative}
+.step i{display:grid;place-items:center;width:47px;height:47px;border-radius:50%;background:var(--bg);border:1px solid #ffffff30;font:500 15px Unbounded;font-style:normal;color:var(--acc2);position:relative}
+.step h3{font-size:18px;margin:22px 0 8px}.step p{color:var(--mut);font-size:15px}
+/* brief */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:28px;border-radius:24px;border:1px solid var(--line);background:#ffffff05}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px;font-weight:600}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1px solid #ffffff1c;background:#0b0d14;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #ff5b1f30}
+#out{display:none;grid-column:1/-1;white-space:pre-wrap;padding:16px;border-radius:14px;background:#0b0d14;border:1px dashed #ff5b1f66;font-size:14px;color:#c9cedb}
+#out.on{display:block}
+.fine{font-size:13px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:80;background:#030407f2;backdrop-filter:blur(10px);display:none;flex-direction:column}
+.ov.on{display:flex}
+.ovbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,12px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ovbar b{font:500 16px Unbounded}
+.dev{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.dev button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:999px;font-weight:700;color:var(--mut);cursor:pointer}
+.dev button[aria-pressed=true]{background:var(--ink);color:#05060a}
+.ovst{flex:1;display:grid;place-items:center;padding:20px;overflow:hidden}
+.ovf{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 120px #000;position:relative}
+.ovf iframe{border:0;display:block;transform-origin:0 0}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.hg,.deck,.brief{grid-template-columns:minmax(0,1fr)}.stack{height:clamp(300px,60vw,460px)}.list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.line{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.line::before{display:none}}
+@media(max-width:700px){.nl{display:none}.specs,.tiers,.ptabs{grid-template-columns:minmax(0,1fr)}.specs a,.tier,.ptabs button{border-left:0;border-top:1px solid var(--line)}.specs a:first-child,.tier:first-child,.ptabs button:first-child{border-top:0}.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.phone:nth-child(even){transform:none}.meta{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr);padding:20px}.line{grid-template-columns:minmax(0,1fr)}#planet{right:-40vw;opacity:.6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.st,.btn{transition:none}}
+</style></head><body>
+<nav><a class="logo" href="#top"><i></i>Fugger Studio</a>
+ <div class="nl"><a href="#work">Work</a><a href="#clips">Clips</a><a href="#pricing">Pricing</a><a href="#process">Process</a></div>
+ <a class="btn p" href="#brief">Start a project</a></nav>
+
+<header class="hero" id="top">
+ <canvas id="planet" aria-hidden="true"></canvas>
+ <div class="wrap hg">
+  <div>
+   <div class="kick">Websites · Automation &amp; AI · Short clips</div>
+   <h1>Digital work that <b>brings in customers.</b></h1>
+   <p class="lead">Fugger Studio designs fast, future-ready websites, AI tools that answer every lead, and short videos people actually watch. Fixed prices, delivered in days, and you own everything.</p>
+   <div class="ctas"><a class="btn p" href="#work">Explore the work →</a><a class="btn" href="#pricing">See pricing</a></div>
+  </div>
+  <div class="stack" id="stack" aria-label="Live previews of sample work"></div>
+ </div>
+ <div class="wrap specs">
+  <a href="#pricing" data-p="0"><small>Websites</small><b>From $750</b><span>Live in 7 days</span></a>
+  <a href="#pricing" data-p="1"><small>Automation &amp; AI</small><b>From $450</b><span>Live in 5 days</span></a>
+  <a href="#pricing" data-p="2"><small>Short clips</small><b>10 for $400</b><span>Ready in 4 days</span></a>
+ </div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+ <div class="kick">The work</div>
+ <h2 class="h2 reveal">Ten live builds. Open any of them and use it.</h2>
+ <p class="lead reveal">Every sample is a working product, not a screenshot. Pick one to load it on the main screen, then launch it full screen and switch between desktop, tablet and phone.</p>
+ <div class="tabs" role="tablist"><button role="tab" id="t-web" aria-selected="true">Websites</button><button role="tab" id="t-auto" aria-selected="false">Automation &amp; AI</button></div>
+ <div class="deck">
+  <div class="list" id="list" role="tablist" aria-orientation="vertical"></div>
+  <div>
+   <div class="screen"><div class="chrome"><i></i><i></i><i></i><div class="url" id="url"></div></div><div class="vp" id="mainvp"><iframe id="main" title="Selected sample" tabindex="-1" scrolling="no"></iframe></div></div>
+   <div class="meta"><div><h3 id="mt"></h3><p id="md"></p><div class="chips" id="mc"></div></div>
+    <div class="acts"><button class="btn p" id="launch">Launch full screen</button><a class="btn" id="newtab" target="_blank" rel="noopener">Open ↗</a></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band clips" id="clips"><div class="wrap">
+ <div class="kick">Short clips</div>
+ <h2 class="h2 reveal">Your long videos, cut into clips built for the scroll.</h2>
+ <p class="lead reveal">Vertical clips from your podcast, webinar or footage, with hooks and captions styled for Reels, TikTok and Shorts.</p>
+ <div class="reel" id="reel"></div>
+ <p class="note">Five caption styles shown with sample content; client clips use the client's own footage.</p>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+ <div class="kick">Pricing</div>
+ <h2 class="h2 reveal">Fixed prices. Written down before work starts.</h2>
+ <div class="console">
+  <div class="ptabs" role="tablist" id="ptabs"></div>
+  <div class="tiers" id="tiers"></div>
+ </div>
+ <p class="fine" style="margin-top:14px">Prices in USD. Two rounds of changes included on every project.</p>
+</div></section>
+
+<section class="band" id="process" style="background:linear-gradient(180deg,var(--bg),var(--bg2))"><div class="wrap">
+ <div class="kick">Process</div>
+ <h2 class="h2 reveal">From first call to launch in days, not months.</h2>
+ <div class="line">
+  <div class="step"><i>1</i><h3>Brief</h3><p>Tell us what you need in a 10-minute form or call.</p></div>
+  <div class="step"><i>2</i><h3>Lock the price</h3><p>Fixed price and timeline in writing before work starts.</p></div>
+  <div class="step"><i>3</i><h3>Build</h3><p>First version in days, with two rounds of changes included.</p></div>
+  <div class="step"><i>4</i><h3>Launch</h3><p>You own the files, the domain and every account.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="brief"><div class="wrap brief">
+ <div><div class="kick">Start a project</div><h2 class="h2">Tell us what you're building.</h2>
+  <p class="lead">Fill in the brief and we'll turn it into a fixed quote. It takes about a minute.</p></div>
+ <form id="f" novalidate>
+  <div><label for="fn">Your name</label><input id="fn" autocomplete="name" required></div>
+  <div><label for="fb">Business</label><input id="fb" autocomplete="organization" required></div>
+  <div><label for="fs">Service</label><select id="fs"><option>Website</option><option>Automation &amp; AI</option><option>Short clips</option><option>Not sure yet</option></select></div>
+  <div><label for="ft">Timeline</label><select id="ft"><option>As soon as possible</option><option>Within a month</option><option>Just exploring</option></select></div>
+  <div class="full"><label for="fm">What should it do?</label><textarea id="fm" placeholder="e.g. A 5-page site with online booking for a lawn care company in Tampa"></textarea></div>
+  <div class="full"><button class="btn p" type="submit" style="width:100%">Build my brief</button></div>
+  <div id="out" aria-live="polite"></div>
+  <button class="btn full" type="button" id="copy" hidden>Copy brief</button>
+ </form>
+</div></section>
+
+<footer><span>© Fugger Studio · Florida · US hours</span><span>All businesses shown are fictional concept samples built by Fugger Studio. No client logos, results or reviews are implied.</span></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+ <div class="ovbar"><b id="ovt"></b>
+  <div class="dev" id="dev"><button aria-pressed="true" data-w="1280">Desktop</button><button aria-pressed="false" data-w="820">Tablet</button><button aria-pressed="false" data-w="390">Phone</button></div>
+  <button class="x" id="close" aria-label="Close">✕</button></div>
+ <div class="ovst" id="ovst"><div class="ovf" id="ovf"><iframe id="ovi" title="Full-screen sample"></iframe></div></div>
+</div>
+
+<script>{
+const W=[
+ {u:'work/site-hvac.html',t:'Gulfbreeze Air',k:'HVAC company',d:'A conversion-first HVAC site with a live new-system estimator, a same-day repair banner and a clear four-step visit process.',f:['Live price estimator','Same-day booking bar','Service-area coverage','Animated hero illustration']},
+ {u:'work/site-bakery.html',t:'Crumb & Copper',k:'Bakery',d:'A warm bakery site with a tabbed menu and an order-ahead box so regulars can skip the line.',f:['Tabbed menu','Order-ahead box','Hours and location','Mobile-first layout']},
+ {u:'work/site-runcoach.html',t:'Stride Lab',k:'Run coaching',d:'A coaching brand with a working pace calculator that leads visitors straight into the right training plan.',f:['Pace calculator','Plan comparison','Coach intro','Sign-up flow']},
+ {u:'work/site-realty.html',t:'Tidewater Homes',k:'Real estate agent',d:'An agent site with filterable listings and a monthly payment estimator that keeps buyers on the page.',f:['Listing filters','Payment estimator','Agent profile','Contact capture']},
+ {u:'work/site-lawn.html',t:'Verde Yard Co.',k:'Lawn care',d:'A lawn care site with a drag-to-compare before and after slider and a quick quote form.',f:['Before/after slider','Quote form','Service packages','Local trust signals']}];
+const A=[
+ {u:'work/tool-quote.html',t:'Instant quote builder',k:'Pressure washing',d:'Customers price their own job in seconds, so the owner only talks to people ready to book.',f:['Live pricing','Add-on options','Quote summary','Lead capture']},
+ {u:'work/tool-booking.html',t:'Online booking',k:'Salon',d:'Services, stylists and live time slots in one flow that replaces phone tag.',f:['Service picker','Stylist choice','Live time slots','Confirmation screen']},
+ {u:'work/tool-leadflow.html',t:'Lead autopilot',k:'Workflow',d:'A form submission is scored by AI, logged in the CRM, answered by text and flagged to the owner, all within seconds.',f:['AI lead scoring','CRM logging','Instant text reply','Owner alert']},
+ {u:'work/tool-assistant.html',t:'AI front desk',k:'Dental office',d:'A 24/7 assistant that answers common questions and hands off to the team when a person is needed.',f:['24/7 answers','Trained on office info','Human handoff','Booking prompts']},
+ {u:'work/tool-invoice.html',t:'Estimate builder',k:'Field service',d:'Branded estimates with line items and a deposit, built from a phone in the truck.',f:['Line items','Deposit request','Branded output','Phone-friendly']}];
+const C=[['clips/clip-bold-captions.mp4','Bold word-by-word captions'],['clips/clip-podcast-audiogram.mp4','Podcast audiogram'],['clips/clip-listicle-countdown.mp4','Listicle countdown'],['clips/clip-stat-reveal.mp4','Stat reveal'],['clips/clip-product-demo.mp4','Product demo']];
+const P=[
+ {n:'Websites',s:'Sites that turn visitors into calls',t:[['Landing page','$750','7 days',['One long page','Contact or quote form','Basic SEO and speed tuning']],['Business site','$1,500','7 days',['Up to 5 pages','Booking or quote form','Google Business setup'],1],['Site + custom tool','$2,800','10 days',['Full business site','Calculator, booking or estimator','Analytics set up']]]},
+ {n:'Automation & AI',s:'Busywork, handled',t:[['One workflow','$450','5 days',['e.g. form → CRM → text','Tested with real data','Guide + 7 days of fixes']],['Automation bundle','$1,200','10 days',['3 connected workflows','Or one custom tool','30 days of fixes'],1],['AI assistant','$1,800','14 days',['Trained on your info','Website + text handoff','Care plan $149/mo']]]},
+ {n:'Short clips',s:'Built for the scroll',t:[['Starter pack','$400','4 days',['10 clips from 1 video','Captions + hooks','1 revision round']],['Growth pack','$750','5 days',['20 clips','2 caption styles','Posting plan'],1],['Monthly','$1,200','per month',['30 clips a month','Weekly delivery','Thumbnail covers']]]}];
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>u.split('/').pop().replace('.html','').replace(/^(site|tool)-/,'')+'.fugger.studio';
+const fit=()=>document.querySelectorAll('.vp').forEach(v=>{const f=v.querySelector('iframe');if(!f)return;const s=v.clientWidth/1280;f.style.transform=`scale(${s})`;f.style.height=(v.clientHeight/s)+'px'});
+// hero stack
+$('#stack').innerHTML=[W[0],A[1],W[3]].map(x=>`<div class="st"><div class="chrome"><i></i><i></i><i></i><span>${esc(host(x.u))}</span></div><div class="vp"><iframe src="${x.u}" tabindex="-1" title="${esc(x.t)} preview" scrolling="no" loading="lazy"></iframe></div></div>`).join('')+'<div class="glow"></div>';
+const sts=[...document.querySelectorAll('.st')];
+const tilt=(rx,ry)=>sts.forEach((s,i)=>s.style.transform=`rotateY(${ry-14}deg) rotateX(${rx+6}deg) translateZ(${i*60}px)`);tilt(0,0);
+if(!rm)$('.hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();tilt(-(e.clientY-r.top)/r.height*8+4,(e.clientX-r.left)/r.width*12-6)});
+// showcase
+let set=W,cur=0;
+const pick=i=>{cur=i;const x=set[i];$('#main').src=x.u;$('#url').textContent='https://'+host(x.u);$('#mt').textContent=x.t;$('#md').textContent=x.d;$('#mc').innerHTML=x.f.map(f=>`<span>${esc(f)}</span>`).join('');$('#newtab').href=x.u;
+ document.querySelectorAll('.it').forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+const list=()=>{$('#list').innerHTML=set.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(x.t)}</b><span>${esc(x.k)}</span></span></button>`).join('');pick(0)};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)pick(+b.dataset.i)});
+$('#list').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const n=(cur+(e.key==='ArrowDown'?1:-1)+set.length)%set.length;pick(n);document.querySelectorAll('.it')[n].focus()});
+const tab=w=>{set=w?W:A;$('#t-web').setAttribute('aria-selected',!!w);$('#t-auto').setAttribute('aria-selected',!w);list()};
+$('#t-web').onclick=()=>tab(1);$('#t-auto').onclick=()=>tab(0);list();
+// overlay
+let dw=1280,last;
+const ovfit=()=>{const st=$('#ovst'),aw=st.clientWidth-40,ah=st.clientHeight-40,s=Math.min(1,aw/dw),i=$('#ovi');i.style.width=dw+'px';i.style.height=(ah/s)+'px';i.style.transform=`scale(${s})`;$('#ovf').style.width=dw*s+'px';$('#ovf').style.height=ah+'px'};
+$('#launch').onclick=()=>{last=document.activeElement;const x=set[cur];$('#ovt').textContent=x.t;$('#ovi').src=x.u;$('#ov').classList.add('on');document.body.style.overflow='hidden';ovfit();$('#close').focus()};
+const close=()=>{$('#ov').classList.remove('on');$('#ovi').src='about:blank';document.body.style.overflow='';last&&last.focus()};
+$('#close').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))close()});
+$('#dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw=+b.dataset.w;$('#dev').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ovfit()});
+// clips
+$('#reel').innerHTML=C.map(([u,t])=>`<figure class="phone"><video src="${u}" muted loop playsinline ${rm?'controls':'autoplay'} preload="metadata"></video><figcaption>${esc(t)}</figcaption></figure>`).join('');
+// pricing
+const pp=i=>{$('#ptabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('#tiers').innerHTML=P[i].t.map(([n,p,tm,l,h])=>`<div class="tier${h?' hot':''}">${h?'<span class="tag">Most popular</span>':''}<small>${esc(n)}</small><div class="pr">${esc(p)}</div><div class="tm">${esc(tm)}</div><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')};
+$('#ptabs').innerHTML=P.map((x,i)=>`<button role="tab" data-i="${i}"><b>${esc(x.n)}</b>${esc(x.s)}</button>`).join('');
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pp(+b.dataset.i)});pp(0);
+document.querySelectorAll('.specs a').forEach(a=>a.addEventListener('click',()=>pp(+a.dataset.p)));
+// brief
+let brief='';
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();
+ if(!v('#fn')||!v('#fb')){$(v('#fn')?'#fb':'#fn').focus();$('#out').textContent='Add your name and business so we know who the brief is from.';$('#out').classList.add('on');return}
+ brief=`Project brief for Fugger Studio\nName: ${v('#fn')}\nBusiness: ${v('#fb')}\nService: ${v('#fs')}\nTimeline: ${v('#ft')}\nWhat it should do: ${v('#fm')||'To discuss'}`;
+ $('#out').textContent=brief+'\n\nCopy this and send it to Fugger Studio to get your fixed quote.';$('#out').classList.add('on');$('#copy').hidden=false});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(brief);$('#copy').textContent='Copied ✓'}catch{$('#copy').textContent='Select the text above to copy'}};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const ro=new ResizeObserver(()=>{fit();if($('#ov').classList.contains('on'))ovfit()});ro.observe(document.body);fit();
+// planet
+const cv=$('#planet'),cx=cv.getContext('2d'),N=1100,pts=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996;pts.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+let a=0,mx=0;
+const draw=()=>{const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+ const R=w*.36,c=Math.cos(a),s=Math.sin(a),t=.35+mx;
+ for(const[x,y,z]of pts){const x1=x*c-z*s,z1=x*s+z*c,y1=y*Math.cos(t)-z1*Math.sin(t),z2=y*Math.sin(t)+z1*Math.cos(t),k=1.8/(2.6-z2),px=w/2+x1*R*k,py=h/2+y1*R*k,f=(z2+1)/2;
+  cx.fillStyle=f>.5?`rgba(255,${120+f*60|0},${60+f*40|0},${.15+f*.75})`:`rgba(160,200,255,${.05+f*.35})`;cx.beginPath();cx.arc(px,py,.6+f*1.6,0,7);cx.fill()}
+ cx.strokeStyle='rgba(255,140,90,.25)';cx.lineWidth=1;cx.beginPath();cx.ellipse(w/2,h/2,R*1.45,R*.32,-.25,0,7);cx.stroke();
+ cx.strokeStyle='rgba(122,215,255,.15)';cx.beginPath();cx.ellipse(w/2,h/2,R*1.75,R*.42,-.25,0,7);cx.stroke()};
+const loop=()=>{a+=.0022;draw();requestAnimationFrame(loop)};
+if(rm)draw();else{addEventListener('pointermove',e=>mx=(e.clientY/innerHeight-.5)*.3);loop()}
+}</script>
+</body></html>

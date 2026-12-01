@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearShot Instant Quote</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: crisp, confident, satisfying: the "clean line" moment, sold in seconds.
+   IDEA: a live price console: customers build their own job and watch the number settle.
+   PICTURE: a real half-clean driveway photo under a glass price ticker.
+   COLOUR: deep slate #07111a, spray aqua #2fd0ff, foam white, signal lime #c6ff4a for savings. TYPE: Outfit.
+   LAYOUT: photo hero with ticker, surface cards with sliders, condition + add-ons, sticky receipt, booking + confirmation. */
+:root{color-scheme:dark;--bg:#07111a;--ink:#eef7fc;--mut:#8ea6b6;--acc:#2fd0ff;--acc2:#1767ff;--save:#c6ff4a;--card:#0e1c28d9;--line:#ffffff16;--field:#0a1722;--grad:linear-gradient(135deg,#6be3ff,#2fd0ff 45%,#1767ff);--onacc:#021019;--fd:Outfit;--fb:Outfit;--fw:700;--aur:.22}
+.hero{min-height:min(78vh,680px);display:grid;align-items:end;padding:0}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07111af0 0%,#07111aa0 45%,#07111a10 80%),linear-gradient(0deg,#07111a,transparent 40%)}
+.hero .wrap{width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,72px)}
+.hero h1{max-width:12ch}.hero h1 span{color:var(--acc)}
+.tick2{display:inline-flex;align-items:center;gap:16px;margin-top:24px;padding:14px 22px;border-radius:20px;background:#07111ab3;border:1px solid #2fd0ff44;backdrop-filter:blur(14px)}
+.tick2 b{font:800 34px Outfit;font-variant-numeric:tabular-nums}.tick2 span{color:var(--mut);font-size:14px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;margin-top:32px;align-items:start}
+.surf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sf{padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s}
+.sf.on{border-color:#2fd0ff88;background:linear-gradient(160deg,#2fd0ff14,var(--card))}
+.sf .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sf h3{font-size:18px}.sf small{color:var(--mut);display:block;font-size:13px;margin-top:2px}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#ffffff1c;transition:background .2s}.sw i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--acc)}.sw input:checked+i::after{transform:translateX(22px)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:3px}
+.sf .sl{margin-top:14px;display:none}.sf.on .sl{display:block}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.adds label{display:flex;gap:10px;align-items:flex-start;margin:0;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.adds label:has(input:checked){border-color:var(--acc)}.adds input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
+.adds small{display:block;color:var(--mut);font-weight:500}
+.rc{position:sticky;top:88px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #ffffff1f;font-size:15px}
+.ln.s{color:var(--save)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px}.tot b{font:800 46px Outfit;font-variant-numeric:tabular-nums}
+.sec{margin-top:28px}
+.done{text-align:center;padding:20px 0}.done .big{color:var(--acc)}
+.ring{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--grad);color:var(--onacc);font-size:34px;font-weight:800}
+@media(max-width:980px){.build{grid-template-columns:minmax(0,1fr)}.rc{position:static}.adds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.surf{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>ClearShot Pressure Co.</a>
+ <div class="links"><a href="#build">Build a quote</a><a href="#how">How it works</a></div>
+ <a class="btn p sm" href="#build">Get my price</a></nav>
+
+<header class="hero" id="top"><div class="bg"><img src="img/wash-hero.jpg" alt="Surface cleaner leaving a bright clean stripe across a stained driveway"></div>
+ <div class="wrap">
+  <div class="kick">Pressure washing · Tampa Bay</div>
+  <h1>Your exact price in <span>30 seconds.</span></h1>
+  <p class="lead" style="color:#c8d8e2">Pick what needs cleaning, slide to the size, and lock your price. No site visit, no waiting for a callback.</p>
+  <div class="ctas"><a class="btn p" href="#build">Build my quote</a></div>
+  <div class="tick2" aria-live="polite"><span>Your quote so far</span><b id="tickv">$0</b></div>
+ </div></header>
+
+<section class="band" id="build"><div class="wrap">
+ <div class="kick">Instant quote</div><h2 class="h2">What should we clean?</h2>
+ <div class="build">
+  <div>
+   <div class="surf" id="surf"></div>
+   <div class="sec"><span class="lbl">How dirty is it?</span><div class="seg" id="cond"><button data-v="1" aria-pressed="false">Light film</button><button data-v="1.15" aria-pressed="true">Moderate stains</button><button data-v="1.35" aria-pressed="false">Heavy mold &amp; rust</button></div></div>
+   <div class="sec"><span class="lbl">Add-ons</span><div class="adds" id="adds"></div></div>
+  </div>
+  <aside class="glass pad rc" id="rc" aria-live="polite"></aside>
+ </div></div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap grid g3">
+ <div class="glass pad"><span class="big" style="font-size:40px;color:var(--acc)">1</span><h3 style="margin:10px 0 6px">Build it</h3><p class="mut">Toggle surfaces and drag to size. The price updates as you go.</p></div>
+ <div class="glass pad"><span class="big" style="font-size:40px;color:var(--acc)">2</span><h3 style="margin:10px 0 6px">Lock it</h3><p class="mut">Your price is held for 14 days. It only changes if the size is way off.</p></div>
+ <div class="glass pad"><span class="big" style="font-size:40px;color:var(--acc)">3</span><h3 style="margin:10px 0 6px">We clean</h3><p class="mut">Before and after photos are texted to you when we finish.</p></div>
+</div></section>
+
+<footer class="foot"><span>© ClearShot Pressure Co.</span><span>Licensed &amp; insured · Soft-wash safe for roofs</span></footer>
+<div class="sample">Concept sample by Fugger Studio · fictional business and prices</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc,usd}=K;
+const S=[
+ {id:'drive',n:'Driveway',d:'Concrete or pavers',u:'sq ft',min:200,max:2000,v:600,r:.18,on:1},
+ {id:'house',n:'House wash',d:'Soft wash, 1–2 story siding',u:'sq ft of home',min:1000,max:5000,v:2000,r:.14,on:1},
+ {id:'roof',n:'Roof',d:'Soft wash, removes black streaks',u:'sq ft',min:1000,max:4500,v:2200,r:.2,on:0},
+ {id:'pool',n:'Pool deck & lanai',d:'Pavers, cage frame, screens',u:'sq ft',min:200,max:1800,v:500,r:.25,on:0},
+ {id:'walk',n:'Sidewalks & patio',d:'Walkways, entry, back patio',u:'sq ft',min:50,max:800,v:200,r:.2,on:0},
+ {id:'fence',n:'Fence',d:'Vinyl or wood',u:'linear ft',min:40,max:400,v:120,r:1.4,on:0}];
+const A=[['seal','Paver sealing','+$1.10/sq ft of pavers',p=>Math.round((S[0].on?S[0].v:0)*1.1+(S[3].on?S[3].v:0)*1.1)],['gutter','Gutter brightening','Removes tiger stripes',()=>149],['rust','Rust stain removal','Irrigation or fertilizer stains',()=>119]];
+let cond=1.15,booked=null;const adds=new Set();
+const drawS=()=>{$('#surf').innerHTML=S.map((x,i)=>`<div class="sf ${x.on?'on':''}"><div class="hd"><div><h3>${esc(x.n)}</h3><small>${esc(x.d)}</small></div><label class="sw" style="margin:0"><input type="checkbox" data-i="${i}" ${x.on?'checked':''} aria-label="Include ${esc(x.n)}"><i></i></label></div><div class="sl"><div class="rowv"><span class="mut sm">Size</span><b class="num">${x.v.toLocaleString()} ${x.u}</b></div><input type="range" min="${x.min}" max="${x.max}" step="${x.u==='linear ft'?10:50}" value="${x.v}" data-r="${i}" aria-label="${esc(x.n)} size"></div></div>`).join('')};
+$('#adds').innerHTML=A.map(([k,n,d])=>`<label><input type="checkbox" value="${k}"><span><b>${n}</b><small>${d}</small></span></label>`).join('');
+const calc=()=>{const L=S.filter(x=>x.on).map(x=>[x.n,Math.max(x.id==='fence'?120:99,Math.round(x.v*x.r*cond))]);
+ A.forEach(([k,n,,f])=>{if(adds.has(k)){const v=f();if(v>0)L.push([n,v])}});
+ const sub=L.reduce((s,l)=>s+l[1],0),n=S.filter(x=>x.on).length,disc=n>=3?Math.round(sub*.12):n===2?Math.round(sub*.06):0;return{L,sub,disc,tot:sub-disc,n}};
+const draw=()=>{const c=calc();$('#tickv').textContent=usd(c.tot);
+ if(booked){$('#rc').innerHTML=`<div class="done"><div class="ring">✓</div><span class="mut">Quote locked</span><div class="big">#CS-${booked.id}</div><p style="margin-top:10px">${usd(booked.tot)} · ${esc(booked.day)}</p><p class="fine" style="margin-top:8px">In the live tool, a confirmation text and calendar invite go out instantly.</p><button class="btn" style="margin-top:16px" id="again">Build another quote</button></div>`;return}
+ if(!c.L.length){$('#rc').innerHTML=`<h3>Your quote</h3><div class="empty">Turn on at least one surface to see your price.</div>`;return}
+ const days=K.days(8).slice(1).filter(d=>d.getDay()!==0).slice(0,5);
+ $('#rc').innerHTML=`<h3>Your quote</h3>${c.L.map(([n,v])=>`<div class="ln"><span>${esc(n)}</span><b class="num">${usd(v)}</b></div>`).join('')}${c.disc?`<div class="ln s"><span>Bundle savings (${c.n} surfaces)</span><b class="num">−${usd(c.disc)}</b></div>`:`<div class="ln" style="color:var(--mut)"><span>Add ${2-c.n>0?'1 more surface to save 6%':'1 more to save 12%'}</span><span></span></div>`}
+ <div class="tot"><span class="mut">Total</span><b>${usd(c.tot)}</b></div><p class="fine">Price held 14 days. Pay after the job.</p>
+ <form data-demo id="bf" style="display:grid;gap:10px;margin-top:16px"><label for="day">First available</label><select id="day">${days.map(d=>`<option>${d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</option>`).join('')}</select>
+ <div class="grid g2"><div><label for="nm">Name</label><input id="nm" autocomplete="name"></div><div><label for="ph">Mobile</label><input id="ph" type="tel" autocomplete="tel"></div></div>
+ <button class="btn p">Lock my price · ${usd(c.tot)}</button></form>`};
+$('#surf').addEventListener('change',e=>{if(e.target.dataset.i!==undefined){S[+e.target.dataset.i].on=e.target.checked;drawS();draw()}});
+$('#surf').addEventListener('input',e=>{if(e.target.dataset.r!==undefined){const x=S[+e.target.dataset.r];x.v=+e.target.value;e.target.closest('.sl').querySelector('b').textContent=x.v.toLocaleString()+' '+x.u;draw()}});
+$('#adds').addEventListener('change',e=>{e.target.checked?adds.add(e.target.value):adds.delete(e.target.value);draw()});
+K.seg($('#cond'),v=>{cond=+v;draw()});
+$('#rc').addEventListener('submit',e=>{e.preventDefault();if(!$('#nm').value.trim()||!$('#ph').value.trim()){K.toast('Add your name and mobile to lock the price.');return}booked={id:4800+Math.floor(Math.random()*900),tot:calc().tot,day:$('#day').value};draw()});
+$('#rc').addEventListener('click',e=>{if(e.target.id==='again'){booked=null;draw()}});
+drawS();draw();
+}</script></body></html>

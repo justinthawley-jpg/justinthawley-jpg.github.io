@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verde Yard Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: friendly, tidy, proud of straight lines; a lawn company with a product-launch finish.
+   IDEA: a split-screen reveal: drag the line and watch a tired yard become a striped, edged lawn.
+   PICTURE: a full-width before/after yard scene with a draggable handle, house and palms behind.
+   COLOUR: morning mist #f1f5ec, deep fairway #10261a, turf green #2f9e44, fresh lime #b7e35a. TYPE: Plus Jakarta Sans 800 + 500.
+   LAYOUT: nav, headline over large before/after, quote builder console, seasonal calendar, plans, service area check, footer. */
+:root{color-scheme:light;--bg:#f1f5ec;--ink:#10261a;--mut:#56665b;--acc:#2f9e44;--acc2:#b7e35a;--card:#ffffffe0;--line:#10261a14;--grad:linear-gradient(135deg,#5cc85a,#2f9e44 55%,#1d7a33);--fd:"Plus Jakarta Sans";--fb:"Plus Jakarta Sans";--fw:800;--aur:.18;--shadow:0 30px 70px #10261a14}
+.hero{text-align:center}.hero .lead{margin-inline:auto}.hero .ctas{justify-content:center}
+.hero h1 span{background:linear-gradient(90deg,#2f9e44,#8bc34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ba{position:relative;margin-top:40px;border-radius:32px;overflow:hidden;aspect-ratio:21/9;box-shadow:0 50px 100px #10261a30;touch-action:none;user-select:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.crew{border-radius:28px;overflow:hidden;aspect-ratio:4/3}.crew img{width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 20px #0005}
+.ba .kn{position:absolute;top:50%;left:50%;width:56px;height:56px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 10px 30px #0004;font-weight:800;color:var(--ink)}
+.ba .lb{position:absolute;bottom:18px;padding:8px 16px;border-radius:999px;background:#10261acc;color:#fff;font-weight:700;font-size:14px;backdrop-filter:blur(8px)}
+.ba input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize}
+.q{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;margin-top:32px;overflow:hidden}
+.q .in{padding:clamp(20px,3vw,32px);display:grid;gap:20px;border-right:1px solid var(--line)}
+.q .out{padding:clamp(20px,3vw,32px);background:var(--ink);color:#eef5e9}
+.q .out .mut{color:#a7bbaa}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:56px}
+.svc label:has(input:checked){border-color:var(--acc);background:#2f9e4410}
+.svc input{width:20px;height:20px;accent-color:var(--acc)}
+.svc small{color:var(--mut);font-weight:600}
+.ln{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff1a;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:32px}
+.mo{border-radius:16px;padding:12px 8px;min-height:150px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left}
+.mo b{font-size:15px}.mo i{display:block;height:6px;border-radius:3px}
+.mo[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px #2f9e4430}
+.plan{padding:28px;display:grid;gap:14px;align-content:start}.plan.hot{background:var(--ink);color:#eef5e9;border-color:transparent}.plan.hot .mut{color:#a7bbaa}
+@media(max-width:900px){.q{grid-template-columns:minmax(0,1fr)}.q .in{border-right:0}.cal{grid-template-columns:repeat(6,minmax(0,1fr))}.ba{aspect-ratio:4/3}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>Verde Yard Co.</a>
+ <div class="links"><a href="#quote">Instant quote</a><a href="#year">Lawn year</a><a href="#plans">Plans</a></div>
+ <a class="btn p sm" href="#quote">Get my price</a></nav>
+
+<header class="hero" id="top"><div class="aurora"></div>
+ <div class="wrap">
+  <div class="kick" style="justify-content:center">Lawn care · Brandon, Riverview &amp; Valrico</div>
+  <h1>The best lawn on the street. <span>Every week.</span></h1>
+  <p class="lead">Mowing, edging, feeding and weed control on a schedule you never think about. Drag the line to see the difference.</p>
+  <div class="ba" id="ba" style="--x:50%">
+   <img src="img/lawn-before.jpg" alt="Front yard before: patchy, weedy, overgrown edges">
+   <img src="img/lawn-after.jpg" class="after" alt="Same yard after six weeks: thick striped lawn and crisp edges">
+   <div class="hd"><div class="kn">⇆</div></div>
+   <span class="lb" style="left:18px">Before</span><span class="lb" style="right:18px;background:#2f9e44e6">After 6 weeks</span>
+   <input type="range" min="0" max="100" value="50" id="bax" aria-label="Compare before and after">
+  </div>
+  <div class="ctas" style="margin-top:32px"><a class="btn p" href="#quote">Build my quote</a><a class="btn" href="#plans">Compare plans</a></div>
+ </div></header>
+
+<section class="band" id="quote"><div class="wrap">
+ <div class="kick">Instant quote</div><h2 class="h2">Your exact price, before we ever visit.</h2>
+ <div class="glass q">
+  <div class="in">
+   <div><div class="rowv"><label for="lot">Lawn size</label><b id="lotv"></b></div><input type="range" id="lot" min="1500" max="20000" step="250" value="6000"><p class="fine" id="lotHint"></p></div>
+   <div><span class="lbl">Mowing frequency</span><div class="seg" id="freq"><button data-v="4.3" aria-pressed="true">Weekly</button><button data-v="2.15" aria-pressed="false">Every 2 weeks</button><button data-v="0" aria-pressed="false">No mowing</button></div></div>
+   <div><span class="lbl">Add services</span><div class="svc" id="svc"></div></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <span class="mut sm">Estimated monthly total</span><div class="big" id="mt"></div>
+   <div id="lines" style="margin:18px 0"></div>
+   <div class="rowv" style="margin-bottom:18px"><span class="mut">First visit</span><b style="color:var(--acc2)">50% off</b></div>
+   <button class="btn p" style="width:100%" id="claim">Lock in this price</button>
+   <p class="fine" style="margin-top:10px;color:#a7bbaa">No contracts. Pause or cancel anytime. Prices for the Brandon area; a crew lead confirms your lawn size on the first visit.</p>
+  </div>
+ </div></div></section>
+
+<section class="band" id="year" style="padding-top:0"><div class="wrap">
+ <div class="kick">Your lawn year</div><h2 class="h2">What we do, month by month.</h2>
+ <p class="lead">Florida grass grows all year. Tap a month to see the plan for St. Augustine lawns.</p>
+ <div class="cal" id="cal"></div>
+ <div class="glass pad" style="margin-top:16px" id="mdet" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="plans" style="background:#e5eddd"><div class="wrap">
+ <div class="split" style="align-items:center"><div><div class="kick">Plans</div><h2 class="h2">Pick a plan. We handle the rest.</h2><p class="lead">Same crew, same day each week, commercial mowers sharpened every morning. You get a photo of the finished lawn after every visit.</p></div><div class="crew"><img src="img/lawn-crew.jpg" alt="Crew member mowing stripes with a zero-turn mower" loading="lazy"></div></div>
+ <div class="grid g3" style="margin-top:28px">
+  <div class="glass plan"><span class="mut">Tidy</span><div class="big">$129<span class="sm mut">/mo</span></div><ul class="list"><li class="tick">Bi-weekly mow + edge</li><li class="tick">Blow-off of drives and walks</li></ul><a class="btn" href="#quote">Start Tidy</a></div>
+  <div class="glass plan hot"><span style="color:var(--acc2);font-weight:800">Most popular · Signature</span><div class="big">$189<span class="sm mut">/mo</span></div><ul class="list"><li class="tick">Weekly mow, edge and trim</li><li class="tick">6-round fertilizer program</li><li class="tick">Weed control included</li></ul><a class="btn p" href="#quote">Start Signature</a></div>
+  <div class="glass plan"><span class="mut">Estate</span><div class="big">$289<span class="sm mut">/mo</span></div><ul class="list"><li class="tick">Everything in Signature</li><li class="tick">Hedges and beds monthly</li><li class="tick">Irrigation checks</li></ul><a class="btn" href="#quote">Start Estate</a></div>
+ </div>
+ <p class="fine" style="margin-top:12px">Plan prices for lawns up to 6,000 sq ft.</p></div></section>
+
+<footer class="foot"><span>© Verde Yard Co.</span><span>Licensed &amp; insured · Hillsborough County</span></footer>
+<div class="sample">Concept sample by Fugger Studio · fictional business and prices</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc,usd}=K;
+$('#bax').addEventListener('input',e=>$('#ba').style.setProperty('--x',e.target.value+'%'));
+// quote
+const S=[['edge','Edging & string trim',.0024,1],['fert','Fertilizer program',.0045,0],['weed','Weed control',.0035,0],['hedge','Hedge trimming',38,0],['beds','Bed cleanup & mulch',55,0],['irr','Irrigation check',29,0]];
+$('#svc').innerHTML=S.map(([k,n,p,on])=>`<label><input type="checkbox" value="${k}" ${on?'checked':''}><span>${n}</span><small>${p<1?'per visit':'monthly'}</small></label>`).join('');
+let freq=4.3;
+const q=()=>{const lot=+$('#lot').value,mow=Math.max(35,lot*.0062),visit=freq?mow:0,ch=$$('#svc input:checked').map(i=>i.value),L=[];
+ if(freq)L.push([freq>3?'Weekly mowing':'Bi-weekly mowing',visit*freq]);
+ S.forEach(([k,n,p])=>{if(!ch.includes(k))return;const v=k==='edge'?(freq?Math.max(12,lot*p)*freq:Math.max(25,lot*p*2)):p<1?Math.max(30,lot*p*1.4)/ (k==='fert'?1.5:1):p;L.push([n,v])});
+ const T=L.reduce((s,l)=>s+l[1],0);$('#lotv').textContent=lot.toLocaleString()+' sq ft';
+ $('#lotHint').textContent=lot<4000?'About a townhome or small front + back yard.':lot<9000?'A typical single-family yard.':'A large or corner lot.';
+ $('#mt').textContent=usd(Math.round(T));$('#lines').innerHTML=L.length?L.map(([n,v])=>`<div class="ln"><span>${esc(n)}</span><b class="num">${usd(Math.round(v))}</b></div>`).join(''):'<p class="mut">Pick at least one service.</p>';$('#claim').disabled=!L.length};
+K.seg($('#freq'),v=>{freq=+v;q()});$('#lot').addEventListener('input',q);$('#svc').addEventListener('change',q);q();
+$('#claim').onclick=()=>K.toast('Price locked for 14 days. In the live site, this opens a 2-field booking form.');
+// calendar
+const M=[['Jan','Dormant-season feed, weed control',['#b7e35a',40]],['Feb','Pre-emergent before spring weeds',['#8bc34a',55]],['Mar','Spring green-up feed, mowing ramps up',['#5cc85a',75]],['Apr','Chinch bug watch begins',['#4cbc5b',85]],['May','Raise mower height for heat stress',['#3fae4f',95]],['Jun','Rainy season: weekly mows, no nitrogen ban areas',['#2f9e44',100]],['Jul','Iron for color without overfeeding',['#2f9e44',100]],['Aug','Fungus and armyworm patrol',['#2f9e44',100]],['Sep','Fall feeding, weed control round',['#3fae4f',90]],['Oct','Aerate and top-dress if needed',['#4cbc5b',80]],['Nov','Potassium for winter hardiness',['#8bc34a',60]],['Dec','Light mowing, leaf cleanup',['#b7e35a',45]]];
+const cm=new Date().getMonth();
+$('#cal').innerHTML=M.map(([m,,[c,g]],i)=>`<button class="mo" data-i="${i}" aria-pressed="${i===cm}"><b>${m}</b><span class="fine">Growth</span><i style="width:${g}%;background:${c}"></i><span class="fine">${g>90?'Peak':g>60?'Active':'Slow'}</span></button>`).join('');
+const md=i=>$('#mdet').innerHTML=`<h3 style="font-size:22px">${M[i][0]}${i===cm?' · this month':''}</h3><p class="mut" style="margin-top:6px">${esc(M[i][1])}.</p>`;
+$('#cal').addEventListener('click',e=>{const b=e.target.closest('.mo');if(!b)return;$$('#cal .mo').forEach(x=>x.setAttribute('aria-pressed',x===b));md(+b.dataset.i)});md(cm);
+}</script></body></html>

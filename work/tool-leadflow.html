@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Autopilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: calm control room; the owner's phone buzzes only when it matters.
+   IDEA: a mission-control pipeline: watch one lead travel from form to CRM to text reply to owner alert in seconds.
+   PICTURE: a real owner smiling at the alert, then the live pipeline with lit stages, score dial and a phone.
+   COLOUR: graphite #090b10, electric violet-blue #6e7bff, mint success #3ee6a8, amber hot #ffb547. TYPE: Inter Tight + JetBrains Mono for timings.
+   LAYOUT: split hero with photo, stats row, console (lead form | pipeline + score | phone), CRM table, footer. */
+:root{color-scheme:dark;--bg:#090b10;--ink:#edf0f7;--mut:#8b93a7;--acc:#6e7bff;--acc2:#3ee6a8;--hot:#ffb547;--card:#11141cdd;--line:#ffffff14;--field:#0d1017;--grad:linear-gradient(135deg,#8e99ff,#6e7bff 50%,#4b55e0);--fd:"Inter Tight";--fb:"Inter Tight";--fw:700;--aur:.22}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.ph{border-radius:28px;overflow:hidden;box-shadow:0 50px 100px #000b;position:relative}.ph img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover}
+.alert{position:absolute;right:16px;top:16px;width:min(300px,80%);padding:14px 16px;border-radius:18px;background:#090b10d9;backdrop-filter:blur(14px);border:1px solid #ffb54766}
+.alert b{color:var(--hot)}
+.con{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 280px;gap:18px;margin-top:28px;align-items:start}
+.pipe{display:grid;gap:10px}
+.nd{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:all .35s}
+.nd i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff0d;font-style:normal;font-weight:800;color:var(--mut)}
+.nd.run{border-color:var(--acc);box-shadow:0 0 0 3px #6e7bff22}.nd.run i{background:var(--acc);color:#fff}
+.nd.ok{border-color:#3ee6a855}.nd.ok i{background:var(--acc2);color:#04130d}
+.nd small{display:block;color:var(--mut)}
+.score{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+.dial{position:relative;width:120px;aspect-ratio:1}.dial svg{width:100%;transform:rotate(-90deg)}.dial b{position:absolute;inset:0;display:grid;place-items:center;font:800 34px "Inter Tight"}
+.rs li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0}
+.phone{border-radius:36px;padding:10px;background:linear-gradient(160deg,#2c303b,#12141a);box-shadow:0 30px 60px #0009}
+.scr{border-radius:28px;background:#f2f3f7;color:#111;min-height:440px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.scr .top{text-align:center;font-size:12px;color:#666;padding-bottom:6px;border-bottom:1px solid #ddd}
+.bub{max-width:85%;padding:10px 12px;border-radius:18px;font-size:14px;line-height:1.4}
+.bub.in{background:#e4e6ec;align-self:flex-start;border-bottom-left-radius:6px}.bub.out{background:#2f7bff;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.typing{align-self:flex-end;color:#888;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.p-hot{background:#ffb54722;color:var(--hot)}.p-warm{background:#6e7bff26;color:#aab2ff}.p-cold{background:#ffffff12;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:1100px){.con{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.phone{grid-column:1/-1;max-width:340px;justify-self:center}}
+@media(max-width:700px){.con{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr)}.dial{margin:0 auto}}
+.hero h1{font-size:clamp(38px,4.6vw,62px)}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>Lead Autopilot</a>
+ <div class="links"><a href="#console">Live demo</a><a href="#crm">CRM</a></div>
+ <a class="btn p sm" href="#console">Run a test lead</a></nav>
+
+<header class="hero" id="top"><div class="aurora"></div>
+ <div class="wrap split">
+  <div><div class="kick">Built for Coastline Roofing (sample)</div>
+   <h1>Every lead answered in under 10 seconds.</h1>
+   <p class="lead">A form comes in. AI scores it, logs it in your CRM, texts the customer back and pings you only when it's worth your time. Even at 2 am.</p>
+   <div class="ctas"><a class="btn p" href="#console">Watch it run</a></div>
+   <div class="stats"><div><b id="s1">0</b><span>leads run in this demo</span></div><div><b id="s2">—</b><span>average reply time</span></div><div><b id="s3">0</b><span>hot leads flagged</span></div></div></div>
+  <div class="ph"><img src="img/owner-hero.jpg" alt="Business owner smiling at a new lead alert on her phone"><div class="alert" id="heroAlert"><span class="fine">Owner alert · just now</span><br><b>Hot lead, score 92</b><br><span class="sm">Storm damage, roof leaking, wants a visit today.</span></div></div>
+ </div></header>
+
+<section class="band" id="console" style="padding-top:0"><div class="wrap">
+ <div class="kick">Live demo</div><h2 class="h2">Send a test lead through the pipeline.</h2>
+ <div class="con">
+  <form class="glass pad" data-demo id="lf" style="display:grid;gap:12px">
+   <div><span class="lbl">Load a sample</span><div class="seg" id="smp"><button type="button" data-v="0" aria-pressed="true">Storm leak</button><button type="button" data-v="1" aria-pressed="false">Re-roof quote</button><button type="button" data-v="2" aria-pressed="false">Just looking</button></div></div>
+   <div><label for="fn">Name</label><input id="fn"></div>
+   <div><label for="fp">Phone</label><input id="fp" type="tel"></div>
+   <div class="grid g2"><div><label for="fz">ZIP</label><input id="fz" inputmode="numeric"></div><div><label for="ft">Timeline</label><select id="ft"><option>Today</option><option>This week</option><option>This month</option><option>Just researching</option></select></div></div>
+   <div><label for="fm">Message</label><textarea id="fm"></textarea></div>
+   <button class="btn p" id="go">Submit lead</button>
+  </form>
+  <div>
+   <div class="pipe" id="pipe"></div>
+   <div class="glass pad" style="margin-top:14px"><span class="lbl">AI lead score</span><div class="score"><div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff14" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/><defs><linearGradient id="g"><stop offset="0" stop-color="#6e7bff"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs></svg><b id="sc">—</b></div><ul class="list rs" id="rs"><li class="mut">Submit a lead to see why it scores the way it does.</li></ul></div></div>
+  </div>
+  <div class="phone"><div class="scr" id="scr"><div class="top">Customer's phone · Messages</div><p style="margin:auto;text-align:center;color:#888;font-size:14px">The automatic text reply<br>will appear here.</p></div></div>
+ </div></div></section>
+
+<section class="band" id="crm" style="padding-top:0"><div class="wrap glass pad">
+ <div class="rowv"><h3 style="font-size:24px">CRM · Leads</h3><span class="fine">Synced automatically</span></div>
+ <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Received</th><th>Name</th><th>Need</th><th>Score</th><th>Status</th><th>Reply time</th></tr></thead><tbody id="tb"><tr><td colspan="6" class="mut">No leads yet. Run one above.</td></tr></tbody></table></div>
+</div></section>
+
+<footer class="foot"><span>Lead Autopilot by Fugger Studio</span><span>Works with your forms, CRM and business phone number</span></footer>
+<div class="sample">Concept sample · fictional business, leads and phone numbers; the scoring runs locally in your browser</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc}=K;
+const SM=[['Dana Whitfield','(813) 555-0187','33647','Today','Storm last night blew shingles off and the ceiling is leaking in the kids\' room. Need someone out today if possible!'],
+ ['Marcus Bell','(727) 555-0122','33612','This month','Looking for a quote to replace a 22-year-old shingle roof, about 2,400 sq ft. Interested in metal options and financing.'],
+ ['Kelly Tran','','34711','Just researching','How much does a new roof usually cost? Just getting an idea for next year.']];
+const AREA=['336','337','335','346'];
+const fill=i=>{const s=SM[i];['#fn','#fp','#fz','#ft','#fm'].forEach((k,j)=>$(k).value=s[j])};fill(0);
+K.seg($('#smp'),v=>fill(+v));
+const N=[['Form received','Website contact form'],['AI scoring','Intent, urgency, fit'],['CRM record','Created and tagged'],['Text reply','Sent to customer'],['Owner alert','Only for hot and warm leads']];
+const pipe=(st=[])=>$('#pipe').innerHTML=N.map(([a,b],i)=>`<div class="nd ${st[i]||''}"><i>${st[i]==='ok'?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span><span class="mono" id="t${i}">${st[i]==='ok'?'':''}</span></div>`).join('');pipe();
+const score=l=>{const R=[];let s=20;const m=l.m.toLowerCase();
+ if(/leak|storm|emergency|asap|today|urgent|water/.test(m)){s+=30;R.push(['Urgent damage language',30])}
+ if(/replace|quote|re-?roof|financ|metal/.test(m)){s+=18;R.push(['Ready-to-buy intent',18])}
+ if(/just|idea|curious|usually/.test(m)){s-=12;R.push(['Early research',-12])}
+ const t={Today:20,'This week':14,'This month':8,'Just researching':-5}[l.t];s+=t;R.push(['Timeline: '+l.t,t]);
+ if(l.p.replace(/\D/g,'').length>=10){s+=10;R.push(['Phone provided',10])}else R.push(['No phone number',0]);
+ const inA=AREA.some(a=>l.z.startsWith(a));s+=inA?12:-15;R.push([inA?'Inside service area':'Outside service area',inA?12:-15]);
+ s=Math.max(3,Math.min(99,s));return{s,R,g:s>=70?'Hot':s>=45?'Warm':'Cold'}};
+let runs=0,hot=0,tot=0,busy=false;const rows=[];
+const wait=ms=>new Promise(r=>setTimeout(r,K.rm?0:ms));
+$('#lf').addEventListener('submit',async()=>{if(busy)return;const l={n:$('#fn').value.trim()||'Website visitor',p:$('#fp').value.trim(),z:$('#fz').value.trim(),t:$('#ft').value,m:$('#fm').value.trim()};
+ if(!l.m){K.toast('Add a message so there is something to score.');return}
+ busy=true;$('#go').disabled=true;const st=[];const t0=performance.now();const times=[0,1.8,0.6,2.1,0.9];let el=0;
+ for(let i=0;i<5;i++){st[i]='run';pipe(st);await wait(650);el+=times[i];st[i]='ok';pipe(st);for(let j=0;j<=i;j++)$('#t'+j).textContent='+'+[0,1.8,2.4,4.5,5.4][j].toFixed(1)+'s';
+  if(i===1){const r=score(l);$('#sc').textContent=r.s;$('#arc').setAttribute('stroke-dasharray',`${r.s/100*314} 400`);$('#rs').innerHTML=`<li><b>${r.g} lead</b><span class="pill p-${r.g.toLowerCase()}">${r.s}/100</span></li>`+r.R.map(([a,v])=>`<li><span class="mut">${esc(a)}</span><span class="mono" style="color:${v>0?'var(--acc2)':v<0?'#ff7a7a':'var(--mut)'}">${v>0?'+':''}${v}</span></li>`).join('');l.r=r}
+  if(i===3){const f=l.n.split(' ')[0];const msg=l.r.g==='Hot'?`Hi ${f}, this is Coastline Roofing. So sorry about the leak. A crew lead can be there between 2 and 4 pm today. Reply YES to confirm, or call (813) 555-0142.`:l.r.g==='Warm'?`Hi ${f}, thanks for reaching out to Coastline Roofing! Want a free inspection and written quote this week? Reply with a day that works.`:`Hi ${f}, thanks for your question! Most roofs in your area run about $9k–$18k. Here's our free cost guide; reply anytime with questions.`;
+   $('#scr').innerHTML=`<div class="top">Customer's phone · Messages</div><div class="bub in">${esc(l.m)}</div><div class="typing">Coastline Roofing is typing…</div>`;await wait(500);$('#scr').innerHTML=`<div class="top">Customer's phone · Messages</div><div class="bub in">${esc(l.m)}</div><div class="bub out">${esc(msg)}</div><div class="typing">Delivered · 4.5 s after submit</div>`}
+  if(i===4){if(l.r.g!=='Cold'){$('#heroAlert').innerHTML=`<span class="fine">Owner alert · just now</span><br><b>${l.r.g} lead, score ${l.r.s}</b><br><span class="sm">${esc(l.n)}: ${esc(l.m.slice(0,70))}${l.m.length>70?'…':''}</span>`;K.toast(`Owner alerted: ${l.r.g} lead, ${l.n}`)}else K.toast('Cold lead: nurtured automatically, owner not disturbed.')}}
+ runs++;tot+=5.4;if(l.r.g==='Hot')hot++;$('#s1').textContent=runs;$('#s2').textContent=(tot/runs).toFixed(1)+' s';$('#s3').textContent=hot;
+ rows.unshift(`<tr><td class="mono">${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</td><td>${esc(l.n)}</td><td>${esc(l.m.slice(0,48))}${l.m.length>48?'…':''}</td><td><span class="pill p-${l.r.g.toLowerCase()}">${l.r.g} · ${l.r.s}</span></td><td>${l.r.g==='Cold'?'Nurture sequence':l.r.g==='Hot'?'Visit offered today':'Inspection offered'}</td><td class="mono">5.4 s</td></tr>`);
+ $('#tb').innerHTML=rows.join('');busy=false;$('#go').disabled=false});
+}</script></body></html>

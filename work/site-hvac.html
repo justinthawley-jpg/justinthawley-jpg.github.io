@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulfbreeze Air</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* VOICE: precise, calm, Florida-hot; a premium climate company that feels like an aerospace brand.
+   IDEA: a smart thermostat interface for a whole house: you see the air move and the numbers respond.
+   PICTURE: an isometric house cutaway with flowing cold-air ribbons and a live dial you can turn.
+   COLOUR: deep gulf night #061424, ice cyan #5be1ff, signal orange #ff7a1a for action. TYPE: Sora + Inter.
+   LAYOUT: alert bar, glass nav, hero with live dial, symptom diagnostic, estimator console, booking slots, plans, area, footer. */
+:root{color-scheme:dark;--bg:#061424;--ink:#eaf6ff;--mut:#8aa6bd;--acc:#5be1ff;--acc2:#2b6cff;--hot:#ff7a1a;--card:#0d2136cc;--line:#ffffff17;--field:#0a1b2d;--grad:linear-gradient(135deg,#ff9a4d,#ff7a1a 60%,#f0560a);--onacc:#1a0800;--fd:Sora;--fb:Inter;--fw:600;--aur:.28}
+.alert{background:linear-gradient(90deg,#ff7a1a,#ff9a4d);color:#1a0800;text-align:center;font-weight:700;font-size:14px;padding:9px 14px}
+.brand .mk{background:conic-gradient(from 200deg,#5be1ff,#2b6cff,#5be1ff)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.scene{position:relative}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 50px 100px #000a,0 0 0 1px #5be1ff33}.scene .ph{display:block;width:100%;aspect-ratio:4/3.4;object-fit:cover}.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#061424cc);pointer-events:none}
+.live{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#061424cc;backdrop-filter:blur(12px);border:1px solid #5be1ff44;font-weight:600;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:#3dffa2;box-shadow:0 0 12px #3dffa2;animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}
+.dial{z-index:2;right:16px;top:16px}
+.pic{border-radius:24px;overflow:hidden;position:relative}.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.flow{stroke-dasharray:14 18;animation:fl 2.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-64}}
+.dial{position:absolute;right:2%;top:2%;width:clamp(150px,17vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1b3a5a,#071626 70%);border:1px solid #5be1ff55;box-shadow:0 0 50px #5be1ff33,inset 0 0 30px #000a;display:grid;place-items:center;text-align:center}
+.dial b{font:600 clamp(36px,4.4vw,52px)/1 Sora;font-variant-numeric:tabular-nums}.dial small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.dial .ctl{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.dial button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;cursor:pointer;font-size:18px}
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.sym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sym button{text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:76px;transition:border-color .2s,background .2s}
+.sym button b{display:block;font-size:15px}.sym button span{font-size:13px;color:var(--mut)}
+.sym button[aria-pressed=true]{border-color:var(--acc);background:#5be1ff14}
+.urg{display:inline-flex;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.u-high{background:#ff5d5d22;color:#ff8b8b}.u-med{background:#ffb54722;color:#ffcb7a}.u-low{background:#5be1ff22;color:var(--acc)}
+.est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:32px;overflow:hidden}
+.est .in{padding:clamp(20px,3vw,34px);display:grid;gap:20px;border-right:1px solid var(--line)}
+.est .out{padding:clamp(20px,3vw,34px);background:radial-gradient(500px 300px at 80% 0,#5be1ff1c,transparent 70%)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.kv div{padding:14px;border-radius:16px;border:1px solid var(--line);background:#ffffff06}.kv span{display:block;font-size:13px;color:var(--mut)}.kv b{font:600 20px Sora;font-variant-numeric:tabular-nums}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button,.slots button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:16px;cursor:pointer;min-height:48px}
+.days button{width:76px;padding:10px 0;text-align:center}.days b{display:block;font:600 20px Sora}.days span{font-size:12px;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.slots button{padding:12px 6px;font-weight:600}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{border-color:var(--hot);background:#ff7a1a1c}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.plan{padding:28px;display:grid;gap:16px;align-content:start}
+.plan.hot{border-color:#ff7a1a88;background:linear-gradient(180deg,#ff7a1a14,var(--card))}
+.plan .big{font-size:44px}
+.area{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.area button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;min-height:44px}
+.area button[aria-pressed=true]{background:var(--acc);color:#04121f;border-color:transparent}
+@media(max-width:900px){.diag,.est{grid-template-columns:minmax(0,1fr)}.est .in{border-right:0;border-bottom:1px solid var(--line)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.sym{grid-template-columns:minmax(0,1fr)}.dial{width:130px}}
+</style></head><body>
+<div class="alert">AC out? Same-day repair across Pasco &amp; Hillsborough · (813) 555-0142</div>
+<nav class="nav"><a class="brand" href="#top"><span class="mk"></span>Gulfbreeze Air</a>
+ <div class="links"><a href="#diagnose">Diagnose</a><a href="#estimate">New system</a><a href="#book">Book</a><a href="#plans">Plans</a></div>
+ <a class="btn p sm" href="#book">Book a visit</a></nav>
+
+<header class="hero" id="top"><div class="aurora"></div>
+ <div class="wrap split">
+  <div>
+   <div class="kick">Licensed Florida HVAC · Tampa Bay</div>
+   <h1>Cold air back <em>by tonight.</em></h1>
+   <p class="lead">Repair, new systems and maintenance with the price agreed before we touch a screw. Book a two-hour window in under a minute.</p>
+   <div class="ctas"><a class="btn p" href="#book">Book same-day repair</a><a class="btn" href="#estimate">Price a new system</a></div>
+   <div class="stats"><div><b>2-hr</b><span>arrival windows</span></div><div><b>Flat</b><span>prices, agreed first</span></div><div><b>7 days</b><span>a week</span></div></div>
+  </div>
+  <div class="scene">
+   <img class="ph" src="img/hvac-hero.jpg" alt="Gulfbreeze technician servicing an outdoor AC unit at a Florida home"><div class="live"><span class="dot"></span>Tech en route · ETA 38 min</div>
+   <div class="dial" aria-live="polite"><div><b id="tv">72°</b><small>Target · cooling</small><div class="ctl"><button id="dn" aria-label="Cooler">−</button><button id="up" aria-label="Warmer">+</button></div></div></div>
+  </div>
+ </div></header>
+
+<section class="band" id="diagnose"><div class="wrap">
+ <div class="kick">60-second diagnostic</div><h2 class="h2">What's your system doing?</h2>
+ <p class="lead">Pick what you're noticing. We'll show the likely causes, how urgent it is and a fair price range before anyone drives out.</p>
+ <div class="diag">
+  <div class="sym" id="sym"></div>
+  <div class="glass pad" id="dres" aria-live="polite"></div>
+ </div></div></section>
+
+<section class="band" id="estimate" style="background:linear-gradient(180deg,transparent,#0a1c30 30%,transparent)"><div class="wrap">
+ <div class="kick">New system estimator</div><h2 class="h2">Price a new AC in 20 seconds.</h2>
+ <p class="lead">Move the controls. A tech confirms the exact number at your home, and it never goes up without your OK.</p>
+ <div class="pic" style="margin-top:28px;aspect-ratio:21/7"><img src="img/hvac-interior.jpg" alt="Cool modern living room with a smart thermostat at 72 degrees" loading="lazy" style="object-position:center 60%"></div>
+ <div class="glass est">
+  <div class="in">
+   <div><div class="rowv"><label for="sq">Home size</label><b id="sqv"></b></div><input id="sq" type="range" min="800" max="4200" step="100" value="1900"></div>
+   <div><span class="lbl">Efficiency</span><div class="seg" id="eff"><button data-v="15" aria-pressed="false">Standard · 15 SEER2</button><button data-v="17" aria-pressed="true">High · 17 SEER2</button><button data-v="20" aria-pressed="false">Premium · 20 SEER2</button></div></div>
+   <div><span class="lbl">Current system age</span><div class="seg" id="age"><button data-v="0" aria-pressed="false">Under 10 yrs</button><button data-v="450" aria-pressed="true">10–15 yrs</button><button data-v="1100" aria-pressed="false">15+ yrs</button></div></div>
+   <div><div class="rowv"><label for="bill">Average summer power bill</label><b id="billv"></b></div><input id="bill" type="range" min="100" max="600" step="10" value="280"></div>
+  </div>
+  <div class="out">
+   <span class="mut sm">Estimated installed price</span>
+   <div class="big" id="price"></div>
+   <div class="kv">
+    <div><span>Recommended size</span><b id="ton"></b></div>
+    <div><span>Financing (60 mo, 7.99% APR)</span><b id="mo"></b></div>
+    <div><span>Est. yearly cooling savings</span><b id="sav"></b></div>
+    <div><span>Install time</span><b>1 day</b></div>
+   </div>
+   <a class="btn p" href="#book" style="width:100%">Book a free in-home quote</a>
+   <p class="fine" style="margin-top:12px">Estimates use typical Tampa Bay install costs and assume about 60% of the summer bill is cooling across an 8-month season. Financing is an example and subject to approval.</p>
+  </div>
+ </div></div></section>
+
+<section class="band" id="book"><div class="wrap split" style="align-items:start">
+ <div><div class="kick">Book</div><h2 class="h2">Pick a two-hour window.</h2><p class="lead">Your tech texts a photo and live location when they're on the way. The $89 diagnostic is waived if you go ahead with the repair.</p>
+  <div class="pic" style="margin-top:24px;aspect-ratio:4/3"><img src="img/hvac-tech.jpg" alt="Technician reviewing a flat-rate price with a homeowner" loading="lazy"></div><ul class="list" style="margin-top:24px"><li class="tick">Upfront flat price before any work</li><li class="tick">Most repairs done the same visit</li><li class="tick">1-year warranty on parts and labor</li></ul></div>
+ <div class="glass pad">
+  <span class="lbl">Day</span><div class="days" id="days"></div>
+  <span class="lbl" style="margin-top:18px">Arrival window</span><div class="slots" id="slots"></div>
+  <form data-demo id="bf" style="display:grid;gap:12px;margin-top:20px">
+   <div class="grid g2"><div><label for="bn">Name</label><input id="bn" autocomplete="name" required></div><div><label for="bp">Mobile</label><input id="bp" type="tel" autocomplete="tel" required></div></div>
+   <button class="btn p" id="bk" disabled>Choose a window</button>
+  </form>
+ </div></div></section>
+
+<section class="band" id="plans"><div class="wrap">
+ <div class="kick">Comfort plans</div><h2 class="h2">Skip the breakdown altogether.</h2>
+ <div class="grid g3" style="margin-top:32px">
+  <div class="glass plan"><span class="mut">Essential</span><div class="big">$12<small class="sm mut">/mo</small></div><ul class="list"><li class="tick">1 tune-up a year</li><li class="tick">Priority booking</li><li class="tick">10% off repairs</li></ul><a class="btn" href="#book">Choose Essential</a></div>
+  <div class="glass plan hot"><span style="color:var(--hot);font-weight:700">Most popular · Total Comfort</span><div class="big">$19<small class="sm mut">/mo</small></div><ul class="list"><li class="tick">2 tune-ups a year</li><li class="tick">No overtime fees, ever</li><li class="tick">15% off repairs</li><li class="tick">Filter delivery</li></ul><a class="btn p" href="#book">Choose Total Comfort</a></div>
+  <div class="glass plan"><span class="mut">Air Quality+</span><div class="big">$29<small class="sm mut">/mo</small></div><ul class="list"><li class="tick">Everything in Total Comfort</li><li class="tick">UV coil light care</li><li class="tick">Yearly duct inspection</li></ul><a class="btn" href="#book">Choose Air Quality+</a></div>
+ </div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap glass pad">
+ <h2 style="font-size:clamp(24px,3vw,34px)">Do we cover your area?</h2>
+ <div class="area" id="area"></div><p class="mut" id="areaOut" style="margin-top:16px">Tap your town.</p>
+</div></section>
+
+<footer class="foot"><span>© Gulfbreeze Air · Lic. CAC000000 (sample)</span><span>Same-day service · 7 days a week</span></footer>
+<div class="sample">Concept sample by Fugger Studio · fictional business, prices and phone number</div>
+<script src="kit.js"></script>
+<script>{
+const {$,$$,esc,usd}=K;
+// dial
+let tgt=72;const base=[0,1,-1,0];
+const setT=()=>{$('#tv').textContent=tgt+'°'};
+$('#up').onclick=()=>{tgt=Math.min(80,tgt+1);setT()};$('#dn').onclick=()=>{tgt=Math.max(64,tgt-1);setT()};setT();
+// diagnostic
+const S=[
+ {n:'Blowing warm air',s:'Fan runs, air isn\'t cold',u:'high',c:['Low refrigerant from a leak','Failed capacitor at the outdoor unit','Dirty or frozen evaporator coil'],p:[150,650],tip:'Turn the system off for 30 minutes if you see ice on the copper lines.'},
+ {n:'Won\'t turn on',s:'Nothing happens at all',u:'high',c:['Tripped breaker or blown fuse','Thermostat batteries or wiring','Float switch shut off by a clogged drain'],p:[95,450],tip:'Check the breaker and thermostat batteries first. It may be a free fix.'},
+ {n:'Water near the unit',s:'Puddle or drip indoors',u:'med',c:['Clogged condensate drain line','Cracked drain pan','Frozen coil melting'],p:[120,380],tip:'Switch to fan-only and place a towel. Florida humidity fills drains fast.'},
+ {n:'Strange noises',s:'Buzzing, banging, squealing',u:'med',c:['Worn blower or condenser motor bearings','Loose panel or debris in the fan','Failing contactor (buzzing)'],p:[140,600],tip:'A loud bang or grinding means shut it off now to protect the compressor.'},
+ {n:'High power bill',s:'Running all the time',u:'low',c:['Dirty filter or coils','Undersized or aging system','Leaky ductwork in the attic'],p:[89,300],tip:'A tune-up plus duct check often cuts runtime by double digits.'},
+ {n:'Weak airflow',s:'Some rooms stay hot',u:'low',c:['Clogged filter','Disconnected or crushed duct','Blower motor slowing down'],p:[89,420],tip:'Try a new filter today. If one room is hot, a duct is often the cause.'}];
+const lab={high:['u-high','Urgent · same-day recommended'],med:['u-med','Soon · within 48 hours'],low:['u-low','Can wait · book a tune-up']};
+$('#sym').innerHTML=S.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><b>${esc(x.n)}</b><span>${esc(x.s)}</span></button>`).join('');
+const showD=i=>{const x=S[i],[c,l]=lab[x.u];$('#dres').innerHTML=`<span class="urg ${c}">${l}</span><h3 style="font-size:26px;margin:16px 0 14px">${esc(x.n)}</h3><span class="lbl">Most likely causes</span><ul class="list">${x.c.map((t,j)=>`<li><div class="rowv"><span>${esc(t)}</span><span class="mut sm">${[62,24,14][j]}%</span></div><div class="bar" style="margin-top:6px"><i style="width:${[62,24,14][j]}%"></i></div></li>`).join('')}</ul><div class="kv" style="grid-template-columns:minmax(0,1fr)"><div><span>Typical repair range</span><b>${usd(x.p[0])} – ${usd(x.p[1])}</b></div></div><p class="mut sm" style="margin-bottom:16px">Tip: ${esc(x.tip)}</p><a class="btn p" href="#book">Book a tech for this</a>`};
+$('#sym').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#sym button').forEach(x=>x.setAttribute('aria-pressed',x===b));showD(+b.dataset.i)});showD(0);
+// estimator
+let eff=17,age=450;
+const calc=()=>{const sq=+$('#sq').value,bill=+$('#bill').value,tons=Math.max(1.5,Math.min(5,Math.round(sq/550*2)/2)),m={15:1,17:1.18,20:1.42}[eff];
+ const lo=Math.round(((3300+tons*1500)*m+age)/50)*50,hi=Math.round(lo*1.16/50)*50,r=.0799/12,pm=lo*r/(1-(1+r)**-60);
+ const old={0:13,450:11,1100:9}[age],sav=Math.max(0,bill*.6*8*(1-old/eff));
+ $('#sqv').textContent=sq.toLocaleString()+' sq ft';$('#billv').textContent=usd(bill)+'/mo';$('#price').textContent=usd(lo)+'–'+usd(hi);$('#ton').textContent=tons+' tons';$('#mo').textContent=usd(pm)+'/mo';$('#sav').textContent=usd(Math.round(sav/10)*10)+'/yr'};
+K.seg($('#eff'),v=>{eff=+v;calc()});K.seg($('#age'),v=>{age=+v;calc()});['#sq','#bill'].forEach(s=>$(s).addEventListener('input',calc));calc();
+// booking
+const R=K.rand(7),ds=K.days(10),W=['8–10 am','10–12 pm','12–2 pm','2–4 pm','4–6 pm','6–8 pm','Emergency','After 8 pm'];
+let dSel=0,sSel=null;
+$('#days').innerHTML=ds.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><span>${i===0?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span></button>`).join('');
+const avail=ds.map(()=>W.map(()=>R()>.35));
+const slots=()=>{$('#slots').innerHTML=W.map((w,i)=>`<button data-i="${i}" ${avail[dSel][i]?'':'disabled'} aria-pressed="${sSel===i}">${w}</button>`).join('');upd()};
+const upd=()=>{const b=$('#bk');b.disabled=sSel===null;b.textContent=sSel===null?'Choose a window':`Book ${ds[dSel].toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})} · ${W[sSel]}`};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dSel=+b.dataset.i;sSel=null;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));slots()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sSel=+b.dataset.i;$$('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});slots();
+$('#bf').addEventListener('submit',()=>{if(!$('#bn').value.trim()||!$('#bp').value.trim()){K.toast('Add your name and mobile number to book.');return}K.toast(`Booked: ${W[sSel]}. In the live site, a text confirmation is sent.`)});
+// area
+const A={'Wesley Chapel':'Same-day','Zephyrhills':'Same-day','Land O\' Lakes':'Same-day','Lutz':'Same-day','New Tampa':'Same-day','Dade City':'Next-day','Plant City':'Next-day','Brandon':'Next-day','Spring Hill':'Call for availability'};
+$('#area').innerHTML=Object.keys(A).map(a=>`<button aria-pressed="false">${esc(a)}</button>`).join('');
+K.seg($('#area'),(v,b)=>{const a=b.textContent;$('#areaOut').innerHTML=`<b style="color:var(--ink)">${esc(a)}:</b> ${esc(A[a])} service.${A[a]!=='Call for availability'?' <a href="#book">Pick a window →</a>':''}`});
+}</script></body></html>
